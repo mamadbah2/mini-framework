@@ -3,13 +3,14 @@ import Generator from './core/generator.js';
 const node = new Generator({
     "tag": "html",
     "attrs": {},
+    
     "children": [
         {
             "tag": "div",
             "attrs": {
                 "class": "nameSubm"
             },
-            "content": "Hello",
+           "content": "Hello",
             "children": [
                 {
                     "tag": "input",
