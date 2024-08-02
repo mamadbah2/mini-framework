@@ -1,29 +1,41 @@
-export default class Generator {
-    constructor(node) {
-        this.element = this.generateElement(node)
+
+export default class GEDOM {
+    constructor(tag, attrs = {}, content = '', children = []) {
+        this.element = {
+            tag: tag,
+            attrs: attrs,
+            content: content,
+            children: children
+        };
+        this.element = this.generateElement(this.element);
     }
 
-    generateElement(node) {
-        const element = document.createElement(node.tag);
+    generateElement(element) {
+        const elem = document.createElement(element.tag);
 
-        // Set attributes
-        if (node.attrs) {
-            for (const [key, value] of Object.entries(node.attrs)) {
-                element.setAttribute(key, value);
+       
+        if (element.attrs) {
+            for (const [key, value] of Object.entries(element.attrs)) {
+                elem.setAttribute(key, value);
             }
         }
 
-        if (node.content){
-            element.textContent = node.content
+     
+        if (element.content) {
+            elem.textContent = element.content;
         }
 
-        // Recursively create and append children
-        if (node.children) {
-            node.children.forEach(child => {
-                element.appendChild(this.generateElement(child));
+        
+        if (element.children) {
+            element.children.forEach(child => {
+                console.log(child);
+                // const childElement = child.split(",")
+                // console.log(childElement);
             });
         }
 
-        return element;
+        return elem;
     }
-};
+
+   
+}
