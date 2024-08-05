@@ -1,4 +1,5 @@
 import VirtualNode from "../core/node.js";
+import TodoItem from "./item.js";
 
 class TodoList extends VirtualNode {
     constructor() {
@@ -16,36 +17,8 @@ class TodoList extends VirtualNode {
             return
         }
 
-        const item = new VirtualNode({
-            attrs: {
-                id: 'item'
-            },
-            childrenProps: [
-                {
-                    tag: 'input',
-                    attrs: {
-                        type: 'checkbox',
-                    }
-                },
-                {
-                    tag: 'p',
-                    content: todo.value
-                },
-                {
-                    tag: 'button',
-                    attrs: {
-                        type: 'button',
-                    },
-                    content: 'X',
-                    listeners: {
-                        onclick: () => item.elem.remove()
-                    }
-                }
-            ]
-        });
-
+        this.elem.appendChild(new TodoItem(todo.value).render())
         todo.value = '';
-        this.elem.appendChild(item.render())
     }
 }
 
