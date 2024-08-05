@@ -1,0 +1,9 @@
+#item {
+    align-items: center;
+    border: 1px solid #000;
+    border-radius: 8px;
+    display: flex;
+    height: 5vh;
+    justify-content: space-evenly;
+    width: 20vw;
+}

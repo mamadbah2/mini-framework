@@ -1,14 +1,45 @@
-import BaseComponent from "../core/base.js";
+import VirtualNode from "../core/node.js";
+import { todoList } from "./list.js";
 
-export default class Input extends BaseComponent {
-    constructor(props) {
-        super(props);
-        this.attrs.type = this.attrs.type || 'text';
-    }
-
-    static define(tag = 'todo-input') {
-        super.define(tag)
-    }
-}
-
-Input.define();
+export const todoInput = new VirtualNode({
+    attrs: {
+        id: 'input'
+    },
+    childrenProps: [
+        {
+            tag: 'input',
+            attrs: {
+                id: 'todo',
+                type: 'text',
+                placeholder: 'New Todo Item'
+            },
+            listeners: {
+                onkeydown: event => { // OPTIMIZE: Fix Repetition...
+                    if (event.key === 'Enter') {
+                        const todo = document.querySelector('#todo');
+                        if (todo.value !== '') {
+                            todoList.addTodo(todo.value);
+                            todo.value = '';
+                        }
+                    }
+                }
+            }
+        },
+        {
+            tag: 'button',
+            attrs: {
+                type: 'button',
+            },
+            content: '+',
+            listeners: {
+                onclick: () => { // OPTIMIZE: Fix Repetition...
+                    const todo = document.querySelector('#todo');
+                    if (todo.value !== '') {
+                        todoList.addTodo(todo.value);
+                        todo.value = '';
+                    }
+                }
+            }
+        }
+    ]
+})

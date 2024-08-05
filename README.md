@@ -4,24 +4,24 @@
 
 - [**Description**](#description)
 - [**Tech Stack**](#tech-stack)
-    - [Languages](#languages)
-    - [Development](#development)
-    - [OS & Version Control](#os--version-control)
+  - [Languages](#languages)
+  - [Development](#development)
+  - [OS & Version Control](#os--version-control)
 - [**Installation**](#installation)
-    - [Cloning](#cloning)
-    - [File System](#file-system)
+  - [Cloning](#cloning)
+  - [File System](#file-system)
 - [**Usage**](#usage)
 - [**Aknowledgements**](#aknowledgements)
-    - [Contributors](#contributors)
-    - [Peers](#peers)
-    - [Testers](#testers)
-    - [Auditors](#auditors)
+  - [Contributors](#contributors)
+  - [Peers](#peers)
+  - [Testers](#testers)
+  - [Auditors](#auditors)
 - [**Sources**](#sources)
 - [**License**](#license)
 
 ## Description
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Tech Stack
 
@@ -45,7 +45,7 @@ Click on badges to get to the code...
 [![GITHUB](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/D4rkJvck/graphql.git)
 [![TRELLO](https://img.shields.io/badge/Trello-0052CC?style=for-the-badge&logo=trello&logoColor=white)]()
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Installation
 
@@ -59,37 +59,30 @@ $ cd mini-framework/
 ### File System
 
     |
-    + -- src/
-    |     |
-    |     + -- assets/
-    |     |     |
-    |     |     + -- bg-dark.webp
-    |     |
-    |     + -- components/
-    |     |     |
-    |     |     + -- section.js
-    |     |
-    |     + -- utils/
-    |     |
-    |     + -- app.js
-    |     |
-    |     + -- index.html
+    + --- src/
+    |       |
+    |       + -- components/
+    |       |       + -- input.js
+    |       |       + -- list.js
+    |       |
+    |       + -- core/
+    |       |       + -- node.js
+    |       |
+    |       + -- app.js
+    |       + -- index.html
+    |       + -- styles.css
     |
     + -- .gitignore
-    |
     + -- audit.todo
-    |
     + -- gitify.sh
-    |
     + -- LICENSE
-    |
     + -- README.md
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Usage
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Aknowledgements
 
@@ -114,10 +107,10 @@ $ cd mini-framework/
 [![](https://img.shields.io/badge/Zone01-green)](http://learn.zone01dakar.sn/git/)
 [![](https://img.shields.io/badge/Zone01-green)](http://learn.zone01dakar.sn/git/)
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Source
 
-###### [*Table of Content ⤴️*](#table-of-contents)
+###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## License
