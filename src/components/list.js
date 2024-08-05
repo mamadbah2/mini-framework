@@ -9,7 +9,13 @@ class TodoList extends VirtualNode {
         });
     }
 
-    addTodo(todo) {
+    addTodo() {
+        let todo = document.querySelector('#todo-input');
+
+        if (todo.value === '') {
+            return
+        }
+
         const item = new VirtualNode({
             attrs: {
                 id: 'item'
@@ -23,7 +29,7 @@ class TodoList extends VirtualNode {
                 },
                 {
                     tag: 'p',
-                    content: todo
+                    content: todo.value
                 },
                 {
                     tag: 'button',
@@ -38,6 +44,7 @@ class TodoList extends VirtualNode {
             ]
         });
 
+        todo.value = '';
         this.elem.appendChild(item.render())
     }
 }

@@ -9,18 +9,14 @@ export const todoInput = new VirtualNode({
         {
             tag: 'input',
             attrs: {
-                id: 'todo',
+                id: 'todo-input',
                 type: 'text',
                 placeholder: 'New Todo Item'
             },
             listeners: {
-                onkeydown: event => { // OPTIMIZE: Fix Repetition...
+                onkeydown: event => {
                     if (event.key === 'Enter') {
-                        const todo = document.querySelector('#todo');
-                        if (todo.value !== '') {
-                            todoList.addTodo(todo.value);
-                            todo.value = '';
-                        }
+                        todoList.addTodo()
                     }
                 }
             }
@@ -32,13 +28,7 @@ export const todoInput = new VirtualNode({
             },
             content: '+',
             listeners: {
-                onclick: () => { // OPTIMIZE: Fix Repetition...
-                    const todo = document.querySelector('#todo');
-                    if (todo.value !== '') {
-                        todoList.addTodo(todo.value);
-                        todo.value = '';
-                    }
-                }
+                onclick: () => todoList.addTodo()
             }
         }
     ]
