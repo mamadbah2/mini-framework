@@ -2,27 +2,27 @@
 
 # Table of Contents
 
-- [**Description**](#description)
-- [**Tech Stack**](#tech-stack)
+- [__Description__](#description)
+- [__Tech Stack__](#tech-stack)
   - [Languages](#languages)
   - [Development](#development)
   - [OS & Version Control](#os--version-control)
-- [**Installation**](#installation)
+- [__Installation__](#installation)
   - [Cloning](#cloning)
   - [File System](#file-system)
-- [**Usage**](#usage)
+- [__Usage__](#usage)
   - [Virtual Node](#virtual-node)
-- [**Aknowledgements**](#aknowledgements)
+- [__Aknowledgements__](#aknowledgements)
   - [Contributors](#contributors)
   - [Peers](#peers)
   - [Testers](#testers)
   - [Auditors](#auditors)
-- [**Sources**](#sources)
-- [**License**](#license)
+- [__Sources__](#sources)
+- [__License__](#license)
 
 ## Description
 
-*GEDOM* is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods. As an example, *GEDOM* will be use to create a basic **TodoMVC** web application.
+*GEDOM* is a framework-like tool that is meant to be used in any web application to simplify __DOM Manipulation__. It uses the concept of __DOM Abstraction__ to create web components without having to use all those DOM methods. As an example, *GEDOM* will be use to create a basic __TodoMVC__ web application.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
@@ -107,7 +107,7 @@ Basically, the properties object would be in this configuration:
   }
 ```
 
-As you can notice, the Virtual Node has a method render() that actually returns the created element once configured.
+Calling the __render()__ method on an instance of a Virtual Node will __create the element__ through the tag field value, then __set attributes, content and listeners__, then __add all given children__ and finally __return__ the created element that can now be append to any element of the __DOM__.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
