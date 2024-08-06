@@ -6,7 +6,7 @@ export default class TodoItem extends VirtualNode {
             attrs: {
                 id: 'item'
             },
-            childrenProps: [
+            children: [
                 {
                     tag: 'input',
                     attrs: {

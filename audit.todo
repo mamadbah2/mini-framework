@@ -3,7 +3,7 @@ Functional:
 ☐ Is the framework implemented without using any other high-level library/framework like React, Angular, Vue and similar?
 
 Open the documentation file.
-☐ Is the documentation written in a markdown file?
+✔ Is the documentation written in a markdown file? @done(24-08-05 16:21)
 ☐ Does the documentation contain a top-level overview of the framework's features?
 ☐ Does the documentation contain an explanation and code examples on how to create an element, add attributes to an element, create an event and nest elements?
 ☐ Does the documentation contain an explanation on how the framework works?

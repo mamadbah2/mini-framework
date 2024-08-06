@@ -11,6 +11,7 @@
   - [Cloning](#cloning)
   - [File System](#file-system)
 - [**Usage**](#usage)
+  - [Virtual Node](#virtual-node)
 - [**Aknowledgements**](#aknowledgements)
   - [Contributors](#contributors)
   - [Peers](#peers)
@@ -20,6 +21,8 @@
 - [**License**](#license)
 
 ## Description
+
+*GEDOM* is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods. As an example, *GEDOM* will be use to create a basic **TodoMVC** web application.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
@@ -62,25 +65,49 @@ $ cd mini-framework/
     + --- src/
     |       |
     |       + -- components/
-    |       |       + -- input.js
-    |       |       + -- list.js
+    |       |       +- input.js
+    |       |       +- item.js
+    |       |       +- list.js
     |       |
     |       + -- core/
-    |       |       + -- node.js
+    |       |       +- node.js
     |       |
-    |       + -- app.js
-    |       + -- index.html
-    |       + -- styles.css
+    |       +- app.js
+    |       +- index.html
+    |       +- styles.css
     |
-    + -- .gitignore
-    + -- audit.todo
-    + -- gitify.sh
-    + -- LICENSE
-    + -- README.md
+    +- .gitignore
+    +- audit.todo
+    +- gitify.sh
+    +- LICENSE
+    +- README.md
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
 ## Usage
+
+### [Virtual Node](./src/core/node.js)
+
+The Virtual Node is a class that generates a component, given a properties object as arguments.  
+Basically, the properties object would be in this configuration:
+
+```js
+  const properties = {
+    tag: /* tag name </> */ ,
+    attrs: {
+      // attributes name: value...
+    },
+    content: /* custom text content */ ,
+    listeners: {
+      // events: callback function...
+    },
+    children: [
+      // Virtual Nodes || Children Elements properties...
+    ]
+  }
+```
+
+As you can notice, the Virtual Node has a method render() that actually returns the created element once configured.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
@@ -88,12 +115,14 @@ $ cd mini-framework/
 
 ### Contributors
 
-[![jefaye](https://img.shields.io/badge/Zone01-jefaye-yellow)](http://learn.zone01dakar.sn/git/jefaye)
 [![fakeita](https://img.shields.io/badge/Zone01-fakeita-yellow)](http://learn.zone01dakar.sn/git/fakeita)
+[![aliouniang](https://img.shields.io/badge/Zone01-aliouniang-yellow)](http://learn.zone01dakar.sn/git/aliouniang)
+[![mamadbah](https://img.shields.io/badge/Zone01-mamadbah-yellow)](http://learn.zone01dakar.sn/git/mamadbah)
+[![jefaye](https://img.shields.io/badge/Zone01-jefaye-yellow)](http://learn.zone01dakar.sn/git/jefaye)
 
 ### Peers
 
-[![](https://img.shields.io/badge/Zone01-blue)](http://learn.zone01dakar.sn/git/)
+[![eibounda](https://img.shields.io/badge/Zone01-eibounda-blue)](http://learn.zone01dakar.sn/git/eibounda)
 
 ### Testers
 

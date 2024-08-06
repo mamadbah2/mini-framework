@@ -4,7 +4,7 @@ export default class VirtualNode {
         this.attrs = props.attrs || {};
         this.content = props.content || '';
         this.listeners = props.listeners || {};
-        this.childrenProps = props.childrenProps || [];
+        this.children = props.children || [];
     }
 
     render() {
@@ -24,9 +24,9 @@ export default class VirtualNode {
         Object.entries(this.listeners).forEach(([event, callback]) => {
             this.elem[event] = callback;
         });
-
+  
         // Append Children
-        this.childrenProps.forEach(child => {
+        this.children.forEach(child => {
             if (!(child instanceof VirtualNode)) {
                 child = new VirtualNode(child)
             };

@@ -5,7 +5,7 @@ export const todoInput = new VirtualNode({
     attrs: {
         id: 'input'
     },
-    childrenProps: [
+    children: [
         {
             tag: 'input',
             attrs: {
