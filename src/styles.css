@@ -7,3 +7,13 @@
     justify-content: space-evenly;
     width: 20vw;
 }
+
+a {
+    color: #000;
+    text-decoration: none;
+    display: inline-block;
+    padding: 7px;
+    cursor: pointer;
+    margin: 3px;
+    border: red 1px solid;
+}

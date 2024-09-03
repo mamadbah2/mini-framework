@@ -57,6 +57,7 @@ Click on badges to get to the code...
 ```bash
 $ git clone http://learn.zone01dakar.sn/git/jefaye/mini-framework
 $ cd mini-framework/
+$ node src/server.js 
 ```
 
 ### File System
