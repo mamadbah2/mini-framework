@@ -16,7 +16,7 @@ export const todoInput = new VirtualNode({
             listeners: {
                 onkeydown: event => {
                     if (event.key === 'Enter') {
-                        todoList.addTodo()
+                        todoList.addTodo("active")
                     }
                 }
             }
@@ -28,7 +28,7 @@ export const todoInput = new VirtualNode({
             },
             content: '+',
             listeners: {
-                onclick: () => todoList.addTodo()
+                onclick: () => todoList.addTodo("active")
             }
         }
     ]

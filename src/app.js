@@ -1,17 +1,30 @@
+
+import { todoInput } from './components/input.js';
 import { Link } from './components/link.js';
-import { homePage } from './pages/home.js';
+import { todoList } from './components/list.js';
+import { Page } from './core/page.js';
 import { router } from './routing/router.js';
 
+const activeLink = new Link('Active', '/active', router);
+const allLink = new Link('All', '/', router);
+const completedLink = new Link('Completed', '/completed', router);
+
 router.addRoute('/', () => {
-  homePage.render();
+   const homePage = new Page()
+   homePage.setComponents([todoInput, ...todoList.showAll(),allLink, activeLink, completedLink]);
+   homePage.render();
 });
 
 router.addRoute('/active', () => {
-   homePage.render();
+   const activePage = new Page()
+   activePage.setComponents([todoInput, ...todoList.showTodos('active'), allLink,activeLink, completedLink]);
+   activePage.render();
 });
 
 router.addRoute('/completed', () => {
-   homePage.render();
+   const completedPage = new Page()
+   completedPage.setComponents([todoInput, ...todoList.showTodos('completed'), allLink, activeLink, completedLink]);
+   completedPage.render();
 });
 
 
