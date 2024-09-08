@@ -1,4 +1,4 @@
-class State {
+export default class StateManager {
     constructor() {
       this.state = {};
       this.listeners = [];
@@ -22,5 +22,4 @@ class State {
     }
   }
   
-  const state = new State();
-  export default state;
+  // export default new StateManager();

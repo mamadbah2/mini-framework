@@ -25,6 +25,4 @@ class Router {
   }
 }
 
-const router = new Router();
-
-export {router};
+export default new Router();

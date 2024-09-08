@@ -58,4 +58,4 @@ class TodoList extends VirtualNode {
     }
 }
 
-export const todoList = new TodoList();
+export default new TodoList();

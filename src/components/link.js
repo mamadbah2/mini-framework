@@ -1,6 +1,6 @@
 import VirtualNode from "../core/node.js";
 
-export class Link extends VirtualNode {
+export default class Link extends VirtualNode {
     constructor(text, href, router) {
         super({
             tag: 'a',

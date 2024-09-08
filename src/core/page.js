@@ -1,6 +1,4 @@
-import state from './state.js';
-
-class Page {
+export default class Page {
   constructor() {
     this.components = [];
   }
@@ -14,11 +12,9 @@ class Page {
   }
 
   render() {
-    document.querySelector('body').innerHTML = '';
+    document.body.innerHTML = '';
     this.components.forEach(component => {
-      document.querySelector('body').append(component.render());
+      document.body.append(component.render());
     });
   }
 }
-
-export { Page };

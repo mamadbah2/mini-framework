@@ -1,7 +1,7 @@
 import VirtualNode from "../core/node.js";
-import { todoList } from "./list.js";
+import todoList from "./list.js";
 
-export const todoInput = new VirtualNode({
+export default new VirtualNode({
     attrs: {
         id: 'input'
     },
