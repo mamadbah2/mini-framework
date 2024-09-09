@@ -1,4 +1,5 @@
 import VirtualNode from "../core/node.js";
+import Link from "./link.js";
 
 export default new VirtualNode({
     tag: 'section',
@@ -49,7 +50,7 @@ export default new VirtualNode({
             tag: 'footer',
             attrs: {
                 class: 'footer',
-                style: 'display: none;'
+                // style: 'display: none;'
             },
             children: [
                 {
@@ -67,40 +68,15 @@ export default new VirtualNode({
                     children: [
                         {
                             tag: 'li',
-                            children: [
-                                {
-                                    tag: 'a',
-                                    attrs: {
-                                        class: 'selected',
-                                        href: '#/'
-                                    },
-                                    content: 'All'
-                                }
-                            ]
+                            children: [new Link('#/', 'All')]
                         },
                         {
                             tag: 'li',
-                            children: [
-                                {
-                                    tag: 'a',
-                                    attrs: {
-                                        href: '#/active'
-                                    },
-                                    content: 'Active'
-                                }
-                            ]
+                            children: [new Link('#/active', 'Active')]
                         },
                         {
                             tag: 'li',
-                            children: [
-                                {
-                                    tag: 'a',
-                                    attrs: {
-                                        href: '#/completed'
-                                    },
-                                    content: 'Completed'
-                                }
-                            ]
+                            children: [new Link('#/completed', 'Completed')]
                         }
                     ]
                 }
