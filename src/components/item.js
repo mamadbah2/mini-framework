@@ -1,44 +1,53 @@
 import VirtualNode from "../../core/node.js";
-import todoList from "../molecules/list.js";
+import todoList from "./todo-list.js";
 
 export default class TodoItem extends VirtualNode {
     constructor(input) {
         super({
+            tag: 'li',
             attrs: {
-                class: 'item'
+                class: '',
+                'data-id': '1'
             },
             children: [
                 {
-                    tag: 'input',
                     attrs: {
-                        type: 'checkbox',
+                        class: 'view'
                     },
-                    listeners: {
-                        onchange: () => {
-                            const p = this.elem.querySelector('p')
-                            if (this.elem.querySelector('input').checked) {
-                                p.style.textDecoration = 'line-through'
-                                todoList.toggleTodo(p.textContent, "completed")
-                            } else {
-                                todoList.toggleTodo(p.textContent, "active")
-                                this.elem.querySelector('p').style.textDecoration = 'none'
+                    children: [
+                        {
+                            tag: 'input',
+                            attrs: {
+                                type: 'checkbox',
+                            },
+                            listeners: {
+                                onchange: () => {
+                                    const label = this.elem.querySelector('label')
+                                    if (this.elem.querySelector('input').checked) {
+                                        label.style.textDecoration = 'line-through'
+                                        todoList.toggleTodo(label.textContent, "completed")
+                                    } else {
+                                        todoList.toggleTodo(label.textContent, "active")
+                                        label.style.textDecoration = 'none'
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            tag: 'label',
+                            content: input
+                        },
+                        {
+                            tag: 'button',
+                            attrs: {
+                                class: 'destroy',
+                            },
+                            content: 'X',
+                            listeners: {
+                                onclick: () => this.elem.remove()
                             }
                         }
-                    }
-                },
-                {
-                    tag: 'p',
-                    content: input
-                },
-                {
-                    tag: 'button',
-                    attrs: {
-                        type: 'button',
-                    },
-                    content: 'X',
-                    listeners: {
-                        onclick: () => this.elem.remove()
-                    }
+                    ]
                 }
             ]
         })

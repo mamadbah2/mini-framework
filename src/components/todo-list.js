@@ -1,11 +1,12 @@
-import VirtualNode from "../../core/node.js";
-import TodoItem, { CheckedItem } from "../item.js";
+import VirtualNode from "../core/node.js";
+import TodoItem from "./item.js";
 
 class TodoList extends VirtualNode {
     constructor() {
         super({
+            tag: 'ul',
             attrs: {
-                id: 'list'
+                class: 'todo-list'
             }
         });
         this.todos = [];

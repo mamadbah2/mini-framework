@@ -1,5 +1,5 @@
 import VirtualNode from "../core/node.js";
-import todoList from "./molecules/list.js";
+import todoList from "./todo-list.js";
 
 export default new VirtualNode({
     attrs: {

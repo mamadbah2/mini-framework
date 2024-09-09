@@ -1,5 +1,6 @@
 import VirtualNode from "../core/node.js";
 import Link from "./link.js";
+import todoList from "./todo-list.js";
 
 export default new VirtualNode({
     tag: 'section',
@@ -35,15 +36,32 @@ export default new VirtualNode({
             tag: 'main',
             attrs: {
                 class: 'main',
-                style: 'display: none;'
+                // style: 'display: none;'
             },
             children: [
                 {
-                    tag: 'ul',
                     attrs: {
-                        class: 'todo-list'
-                    }
-                }
+                        class: 'toggle-all-container'
+                    },
+                    children: [
+                        {
+                            tag: 'input',
+                            attrs: {
+                                class: 'toggle-all',
+                                type: 'checkbox'
+                            }
+                        },
+                        {
+                            tag: 'label',
+                            attrs: {
+                                class: 'toggle-all-label',
+                                for: 'toggle-all'
+                            },
+                            content: 'Mark all as complete'
+                        }
+                    ]
+                },
+                todoList
             ]
         },
         {
