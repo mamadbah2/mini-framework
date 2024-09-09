@@ -1,8 +1,8 @@
 #!/bin/bash
 
 desired_branch="main"
-username="your_username"
-email="your_email"
+username="jefaye"
+email="clement.jean.l.faye@gmail.com"
 
 # Prints its first argument...
 # Adds a 1 second cooldown...
@@ -75,7 +75,7 @@ commit_and_push() {
     read -r -p "Enter Commit Message: " commit_message
     git commit -a -m "$commit_message"
     git push origin "$desired_branch"
-    git push mirror "$desired_branch"
+    # git push mirror "$desired_branch"
 
     log "Well done!"
 }
@@ -84,24 +84,25 @@ commit_and_push() {
 # All in a defined time interval...
 # Not used, needs further investigations...
 # Requires commit_and_push() to be desactivated...
-auto_push() {
-    i=1
-    # Continuous process...
-    while true; do
-        if [[ -n $(git status -s) ]]; then
-            add_files "$@"
+# 
+# auto_push() {
+#     i=1
+#     # Continuous process...
+#     while true; do
+#         if [[ -n $(git status -s) ]]; then
+#             add_files "$@"
 
-            log "Status:"
-            git status
+#             log "Status:"
+#             git status
 
-            git commit -a -m "Auto Commit - $i"
-            git push origin master
+#             git commit -a -m "Auto Commit - $i"
+#             git push origin master
 
-            i=$((i + 1))
-        fi
-        sleep 1200
-    done
-}
+#             i=$((i + 1))
+#         fi
+#         sleep 1200
+#     done
+# }
 
 #_________________________________________________________________________
 #

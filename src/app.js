@@ -5,8 +5,8 @@ import todoList from './components/list.js';
 import Page from './core/page.js';
 import router from './routing/router.js';
 
-const activeLink = new Link('Active', '/active', router);
 const allLink = new Link('All', '/', router);
+const activeLink = new Link('Active', '/active', router);
 const completedLink = new Link('Completed', '/completed', router);
 
 router.addRoute('/', () => {

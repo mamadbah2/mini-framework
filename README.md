@@ -2,27 +2,27 @@
 
 # Table of Contents
 
-- [__Description__](#description)
-- [__Tech Stack__](#tech-stack)
+- [**Description**](#description)
+- [**Tech Stack**](#tech-stack)
   - [Languages](#languages)
   - [Development](#development)
   - [OS & Version Control](#os--version-control)
-- [__Installation__](#installation)
+- [**Installation**](#installation)
   - [Cloning](#cloning)
   - [File System](#file-system)
-- [__Usage__](#usage)
+- [**Usage**](#usage)
   - [Virtual Node](#virtual-node)
-- [__Aknowledgements__](#aknowledgements)
+- [**Aknowledgements**](#aknowledgements)
   - [Contributors](#contributors)
   - [Peers](#peers)
   - [Testers](#testers)
   - [Auditors](#auditors)
-- [__Sources__](#sources)
-- [__License__](#license)
+- [**Sources**](#sources)
+- [**License**](#license)
 
 ## Description
 
-*GEDOM* is a framework-like tool that is meant to be used in any web application to simplify __DOM Manipulation__. It uses the concept of __DOM Abstraction__ to create web components without having to use all those DOM methods. As an example, *GEDOM* will be use to create a basic __TodoMVC__ web application.
+_GEDOM_ is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods. As an example, _GEDOM_ will be use to create a basic **TodoMVC** web application.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
@@ -57,7 +57,7 @@ Click on badges to get to the code...
 ```bash
 $ git clone http://learn.zone01dakar.sn/git/jefaye/mini-framework
 $ cd mini-framework/
-$ node src/server.js 
+$ node src/server.js
 ```
 
 ### File System
@@ -89,26 +89,29 @@ $ node src/server.js
 
 ### [Virtual Node](./src/core/node.js)
 
-The Virtual Node is a class that generates a component, given a properties object as arguments.  
+The Virtual Node is a class that generates a component, given a 'properties' object as arguments.  
 Basically, the properties object would be in this configuration:
 
 ```js
   const properties = {
-    tag: /* tag name </> */ ,
+    tag: /* HTML tag name (default: 'div') */ ,
     attrs: {
-      // attributes name: value...
+      // attribute: value
+      // ...
     },
     content: /* custom text content */ ,
     listeners: {
-      // events: callback function...
+      // event: callback function
+      // ...
     },
     children: [
-      // Virtual Nodes || Children Elements properties...
+      // Virtual Node || Properties object
+      // ...
     ]
   }
 ```
 
-Calling the __render()__ method on an instance of a Virtual Node will __create the element__ through the tag field value, then __set attributes, content and listeners__, then __add all given children__ and finally __return__ the created element that can now be append to any element of the __DOM__.
+Calling the **render()** method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes, content and listeners**, then **add all given children** and finally **return** the created element that can now be append to any element of the **DOM**.
 
 ###### [_Table of Content ⤴️_](#table-of-contents)
 
