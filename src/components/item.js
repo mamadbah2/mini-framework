@@ -1,11 +1,11 @@
-import VirtualNode from "../core/node.js";
-import todoList from "./list.js";
+import VirtualNode from "../../core/node.js";
+import todoList from "../molecules/list.js";
 
 export default class TodoItem extends VirtualNode {
     constructor(input) {
         super({
             attrs: {
-                id: 'item'
+                class: 'item'
             },
             children: [
                 {

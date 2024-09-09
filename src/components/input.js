@@ -1,5 +1,5 @@
 import VirtualNode from "../core/node.js";
-import todoList from "./list.js";
+import todoList from "./molecules/list.js";
 
 export default new VirtualNode({
     attrs: {
@@ -10,7 +10,7 @@ export default new VirtualNode({
             tag: 'input',
             attrs: {
                 id: 'todo-input',
-                class: 'new-todo'
+                className: 'new-todo',
                 type: 'text',
                 placeholder: 'What needs to be done?',
                 value: ''

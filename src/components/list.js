@@ -1,5 +1,5 @@
-import VirtualNode from "../core/node.js";
-import TodoItem, { CheckedItem } from "./item.js";
+import VirtualNode from "../../core/node.js";
+import TodoItem, { CheckedItem } from "../item.js";
 
 class TodoList extends VirtualNode {
     constructor() {

@@ -17,7 +17,7 @@ export default class VirtualNode {
 
         // Set Content
         if (this.content !== '') {
-            this.elem.innerHTML = this.content;
+            this.elem.textContent = this.content;
         };
 
         // Add Event Listeners
