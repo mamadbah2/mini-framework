@@ -1,3 +1,5 @@
+const MAIN = document.querySelector('main')
+
 export default class Page {
   constructor() {
     this.components = [];
@@ -12,9 +14,9 @@ export default class Page {
   }
 
   render() {
-    document.body.innerHTML = '';
+    MAIN.innerHTML = '';
     this.components.forEach(component => {
-      document.body.append(component.render());
+      MAIN.append(component.render());
     });
   }
 }

@@ -3,15 +3,17 @@ import todoList from "./list.js";
 
 export default new VirtualNode({
     attrs: {
-        id: 'input'
+        id: 'input-container',
     },
     children: [
         {
             tag: 'input',
             attrs: {
                 id: 'todo-input',
+                class: 'new-todo'
                 type: 'text',
-                placeholder: 'New Todo Item'
+                placeholder: 'What needs to be done?',
+                value: ''
             },
             listeners: {
                 onkeydown: event => {
