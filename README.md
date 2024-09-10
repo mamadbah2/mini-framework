@@ -142,7 +142,7 @@ Calling the **render()** method on an instance of a Virtual Node will **create t
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
-## Source
+## Sources
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 

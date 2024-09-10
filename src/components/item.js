@@ -8,6 +8,11 @@ export default class TodoItem extends VirtualNode {
             attrs: {
                 class: '',
             },
+            listeners: {
+                ondblclick: () => {
+                    this.attrs.class = 'editing'
+                }
+            },
             children: [
                 {
                     attrs: {
@@ -21,20 +26,12 @@ export default class TodoItem extends VirtualNode {
                                 type: 'checkbox',
                             },
                             listeners: {
-                                onchange: event => {
-                                    event.target.checked
-                                        ? this.state = 'completed'
-                                        : this.state = 'active';
-
-                                    console.log(event.target.checked);
-                                    console.log(this.state);
-                                    todoList.display()
-                                }
+                                onchange: event => this.toggle(event)
                             }
                         },
                         {
                             tag: 'label',
-                            content: input
+                            content: input,
                         },
                         {
                             tag: 'button',
@@ -53,6 +50,13 @@ export default class TodoItem extends VirtualNode {
                 }
             ]
         });
-        this.state = ''
+        this.state = {
+            completed: false,
+        }
+    }
+
+    toggle(event) {
+        this.state.completed = event.target.checked
+        console.log(this.state.completed)
     }
 }

@@ -1,26 +1,28 @@
-
 // import todoInput from './components/input.js';
 // import Link from './components/link.js';
-import todoList from './components/todo-list.js';
+import todoList from "./components/todo-list.js";
 // import Page from './core/page.js';
-import router from './routing/router.js';
-import Footer from './components/footer.js';
-import TodoApp from './components/todoapp.js';
+import router from "./routing/router.js";
+import Footer from "./components/footer.js";
+import TodoApp from "./components/todoapp.js";
+import StateManager from "../core/state.js";
 
-document.body.append(
-   TodoApp.render(),
-   Footer.render()
-)
+export default new StateManager({
+  todos: [],
+  filter: "all",
+});
+
+document.body.append(TodoApp.render(), Footer.render());
 
 // const allLink = new Link('All', '#', router);
 // const activeLink = new Link('Active', '#/active', router);
 // const completedLink = new Link('Completed', '#/completed', router);
 
-router.addRoute('/', () => {
-   // const homePage = new Page()
-   // homePage.setComponents([...todoList.showAll(),allLink, activeLink, completedLink]);
-   // homePage.render();
-   // todoList.render()
+router.addRoute("/", () => {
+  // const homePage = new Page()
+  // homePage.setComponents([...todoList.showAll(),allLink, activeLink, completedLink]);
+  // homePage.render();
+  // todoList.render()
 });
 
 // router.addRoute('/active', () => {
@@ -35,7 +37,6 @@ router.addRoute('/', () => {
 //    completedPage.render();
 // });
 
-
 // // Initial route
 // router.handleRoute(window.location.pathname);
 
@@ -48,4 +49,3 @@ router.addRoute('/', () => {
 // }); */
 
 // export { router };
-

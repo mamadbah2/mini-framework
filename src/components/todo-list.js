@@ -1,5 +1,6 @@
 import VirtualNode from "../core/node.js";
 import TodoItem from "./item.js";
+import todoState from '../app.js'
 
 class TodoList extends VirtualNode {
     constructor() {
@@ -9,31 +10,27 @@ class TodoList extends VirtualNode {
                 class: 'todo-list'
             }
         });
-        this.todos = [];
     }
 
     addTodo(input) {
-        if (input === '') {
+        if (!input) {
             return
         };
 
         const newTodo = new TodoItem(input);
-        newTodo.state = 'active';
-
-        this.todos.push(newTodo);
+        todoState.state.todos.push(newTodo);
 
         this.display();
     }
 
     display() {
         this.elem.innerHTML = '';
-        // this.children = [];
 
-        const state = document.location.hash.split('/')[1] || '';
-        console.log(state);
+        const hash = document.location.hash.slice(2) || 'all';
+        console.log(hash);
 
-        this.todos.forEach(todo => {
-            if (todo.state === state || state === '') {
+        todoState.state.todos.forEach(todo => {
+            if (!todo.state.completed) {
                 this.elem.appendChild(todo.render())
             }
         });
