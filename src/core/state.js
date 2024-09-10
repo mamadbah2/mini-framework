@@ -1,16 +1,16 @@
-export default class StateManager {
-    constructor(initialState) {
-      this.state = initialState || {};
+export default class State {
+    constructor(initial) {
+      this.current = initial || {};
       this.subscribers = [];
     }
   
-    getState() {
-      return this.state;
+    get() {
+      return this.current;
     }
   
-    setState(newState, callback = () => {}) {
-      this.state = newState;
-      this.notifySubscribers();
+    set(newState, callback = () => {}) {
+      this.current = {...this.current, ...newState};
+      this.notify();
       callback()
     }
   
@@ -22,7 +22,7 @@ export default class StateManager {
       this.subscribers = this.subscribers.filter(subscriber => subscriber !== callback);
     }
   
-    notifySubscribers() {
-      this.subscribers.forEach(callback => callback(this.state));
+    notify() {
+      this.subscribers.forEach(callback => callback(this.current));
     }
   }

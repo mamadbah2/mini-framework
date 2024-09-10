@@ -1,7 +1,7 @@
 import VirtualNode from "../core/node.js";
 import TodoItem from "./item.js";
 import todoState from "../app.js";
-import { router } from "../app.js";
+import router from "../app.js";
 
 class TodoList extends VirtualNode {
   constructor() {
@@ -19,35 +19,17 @@ class TodoList extends VirtualNode {
     }
 
     const newTodo = new TodoItem(input);
-    todoState.state.todos.push(newTodo);
+    todoState.current.todos.push(newTodo);
 
-    this.refresh();
+    this.display(todoState.current);
   }
 
-  refresh() {
-    router.add("/", () => {
-      this.elem.innerHTML = "";
-      todoState.state.todos.forEach((todo) => {
+  display(state) {
+    this.elem.innerHTML = "";
+    state.todos.forEach((todo) => {
+      if (state.filter === "all" || todo.state.filter === state.filter) {
         this.elem.appendChild(todo.render());
-      });
-    });
-
-    router.add("/active", () => {
-      this.elem.innerHTML = "";
-      todoState.state.todos.forEach((todo) => {
-        if (!todo.state.completed) {
-          this.elem.appendChild(todo.render());
-        }
-      });
-    });
-
-    router.add("/completed", () => {
-      this.elem.innerHTML = "";
-      todoState.state.todos.forEach((todo) => {
-        if (todo.state.completed) {
-          this.elem.appendChild(todo.render());
-        }
-      });
+      }
     });
   }
 }

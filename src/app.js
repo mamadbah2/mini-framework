@@ -1,23 +1,35 @@
-// import todoInput from './components/input.js';
-// import Link from './components/link.js';
-// import Page from './core/page.js';
 import Router from "./core/router.js";
-import StateManager from "../core/state.js";
+import State from "../core/state.js";
 import Footer from "./components/footer.js";
 import TodoApp from "./components/todoapp.js";
 import todoList from "./components/todo-list.js";
 
-export const router = new Router()
-
-export default new StateManager({
+const todoState = new State({
   todos: [],
   filter: "all",
+});
+todoState.subscribe(todoList.display.bind(todoList));
+
+
+const router = new Router()
+router.add("/", () => {
+  todoState.set({ filter: "all" });
+})
+
+router.add("/active", () => {
+  todoState.set({ filter: "active" });
+});
+
+router.add("/completed", () => {
+  todoState.set({ filter: "completed" });
 });
 
 document.body.append(
    TodoApp.render(),
    Footer.render()
 );
+
+export default todoState
 
 // const allLink = new Link('All', '#', router);
 // const activeLink = new Link('Active', '#/active', router);
