@@ -1,5 +1,3 @@
-const MAIN = document.querySelector('main')
-
 export default class Page {
   constructor() {
     this.components = [];

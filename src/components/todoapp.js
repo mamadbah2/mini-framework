@@ -26,9 +26,12 @@ export default new VirtualNode({
                         placeholder: 'What needs to be done?',
                         autofocus: ''
                     },
-                    // listeners: {
-                    //     onchange:
-                    // }
+                    listeners: {
+                        onchange: event => {
+                            todoList.addTodo(event.target.value);
+                            event.target.value = '';
+                        }
+                    }
                 },
             ]
         },
@@ -97,6 +100,17 @@ export default new VirtualNode({
                             children: [new Link('#/completed', 'Completed')]
                         }
                     ]
+                },
+                {
+                    tag: 'button',
+                    attrs: {
+                        class: 'clear-completed',
+                        // style: 'display: none'
+                    },
+                    content: 'Clear completed',
+                    // listeners: {
+                    //     onclick: () => todoList.clearCompleted()
+                    // }
                 }
             ]
         }

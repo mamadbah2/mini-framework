@@ -22,4 +22,4 @@ export default class StateManager {
     }
   }
   
-  // export default new StateManager();
+  export default new StateManager();

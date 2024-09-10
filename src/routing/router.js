@@ -11,8 +11,8 @@ class Router {
   }
 
   navigate(event, path) {
-    if (event) event.preventDefault();
-    window.history.pushState({}, path, window.location.origin + path);
+    // if (event) event.preventDefault();
+    // window.history.pushState({}, path, window.location.origin + path);
     this.handleRoute(path);
   }
 
