@@ -1,40 +1,55 @@
 import VirtualNode from "../core/node.js";
 import TodoItem from "./item.js";
-import todoState from '../app.js'
+import todoState from "../app.js";
+import { router } from "../app.js";
 
 class TodoList extends VirtualNode {
-    constructor() {
-        super({
-            tag: 'ul',
-            attrs: {
-                class: 'todo-list'
-            }
-        });
+  constructor() {
+    super({
+      tag: "ul",
+      attrs: {
+        class: "todo-list",
+      },
+    });
+  }
+
+  addTodo(input) {
+    if (!input) {
+      return;
     }
 
-    addTodo(input) {
-        if (!input) {
-            return
-        };
+    const newTodo = new TodoItem(input);
+    todoState.state.todos.push(newTodo);
 
-        const newTodo = new TodoItem(input);
-        todoState.state.todos.push(newTodo);
+    this.refresh();
+  }
 
-        this.display();
-    }
+  refresh() {
+    router.add("/", () => {
+      this.elem.innerHTML = "";
+      todoState.state.todos.forEach((todo) => {
+        this.elem.appendChild(todo.render());
+      });
+    });
 
-    display() {
-        this.elem.innerHTML = '';
+    router.add("/active", () => {
+      this.elem.innerHTML = "";
+      todoState.state.todos.forEach((todo) => {
+        if (!todo.state.completed) {
+          this.elem.appendChild(todo.render());
+        }
+      });
+    });
 
-        const hash = document.location.hash.slice(2) || 'all';
-        console.log(hash);
-
-        todoState.state.todos.forEach(todo => {
-            if (!todo.state.completed) {
-                this.elem.appendChild(todo.render())
-            }
-        });
-    }
+    router.add("/completed", () => {
+      this.elem.innerHTML = "";
+      todoState.state.todos.forEach((todo) => {
+        if (todo.state.completed) {
+          this.elem.appendChild(todo.render());
+        }
+      });
+    });
+  }
 }
 
 export default new TodoList();

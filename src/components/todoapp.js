@@ -1,6 +1,7 @@
 import VirtualNode from "../core/node.js";
 import Link from "./link.js";
 import todoList from "./todo-list.js";
+import todoState from '../app.js'
 
 export default new VirtualNode({
     tag: 'section',
@@ -108,9 +109,13 @@ export default new VirtualNode({
                         // style: 'display: none'
                     },
                     content: 'Clear completed',
-                    // listeners: {
-                    //     onclick: () => todoList.clearCompleted()
-                    // }
+                    listeners: {
+                        onclick: () => {
+                            todoState.state.todos = todoState.state.todos.filter(todo => {
+                                return !todo.state.completed
+                            })
+                        }
+                    }
                 }
             ]
         }

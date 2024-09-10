@@ -1,5 +1,6 @@
 import VirtualNode from "../../core/node.js";
 import todoList from "./todo-list.js";
+import todoState from '../app.js'
 
 export default class TodoItem extends VirtualNode {
     constructor(input) {
@@ -7,11 +8,6 @@ export default class TodoItem extends VirtualNode {
             tag: 'li',
             attrs: {
                 class: '',
-            },
-            listeners: {
-                ondblclick: () => {
-                    this.attrs.class = 'editing'
-                }
             },
             children: [
                 {
@@ -32,6 +28,10 @@ export default class TodoItem extends VirtualNode {
                         {
                             tag: 'label',
                             content: input,
+                            listeners: {
+                                ondblclick: event => this.edit(event)
+                            },
+                
                         },
                         {
                             tag: 'button',
@@ -41,7 +41,7 @@ export default class TodoItem extends VirtualNode {
                             listeners: {
                                 onclick: () => {
                                     this.elem.remove();
-                                    todoList.todos = todoList.todos.filter(todo =>
+                                    todoState.state.todos = todoState.state.todos.filter(todo =>
                                         todo.elem !== this.elem)
                                 }
                             }
@@ -56,7 +56,13 @@ export default class TodoItem extends VirtualNode {
     }
 
     toggle(event) {
-        this.state.completed = event.target.checked
-        console.log(this.state.completed)
+        this.state.completed = event.target.checked;
+        this.state.completed
+            ? this.elem.classList.add('completed')
+            : this.elem.classList.remove('completed');
+    }
+
+    edit(event) {
+        this.elem.classList.add('editing');
     }
 }
