@@ -13,71 +13,30 @@ class TodoList extends VirtualNode {
     }
 
     addTodo(input) {
-        // let todo = document.querySelector('#todo-input');
-
-        // if (todo.value === '') {
         if (input === '') {
             return
-        }
+        };
 
-        const newTodo = new TodoItem(input)
-        newTodo.state = 'active'
-        // this.todos.push({ content: todo.value, category: type })
+        const newTodo = new TodoItem(input);
+        newTodo.state = 'active';
 
-        this.todos.push(newTodo)
-        // todo.value = '';
-        // todo.parentElement.appendChild(this.showTodos('active').slice(-1)[0].render())
-        this.filter()
+        this.todos.push(newTodo);
+
+        this.display();
     }
 
-    // toggleTodo(content, type) {
-    //     this.todos.forEach(todo => {
-    //         if (todo.content === content) {
-    //             todo.category = type
-    //         }
-    //     })
-    // }
-
-    // showAll() {
-    //     const tableComponent = []
-    //     this.todos.forEach(todo => {
-    //         if (todo.category == "completed") {
-    //             tableComponent.push(new CheckedItem(todo.content))
-    //         } else {
-    //             tableComponent.push(new TodoItem(todo.content))
-    //         }
-    //     })
-    //     return tableComponent
-    // }
-
-    // showTodos(type) {
-    //     const tableComponent = []
-    //     this.todos.forEach(todo => {
-    //         if (todo.category == type) {
-    //             if (type == "completed") {
-    //                 tableComponent.push(new CheckedItem(todo.content))
-    //             } else {
-    //                 tableComponent.push(new TodoItem(todo.content))
-    //             }
-    //         }
-    //     })
-    //     return tableComponent
-    // }
-
-    filter() {
+    display() {
         this.elem.innerHTML = '';
-        this.children = [];
+        // this.children = [];
 
-        const state = document.location.hash.split('/')[1];
+        const state = document.location.hash.split('/')[1] || '';
+        console.log(state);
+
         this.todos.forEach(todo => {
             if (todo.state === state || state === '') {
-                console.log(todo);
-                // this.children.push(todo)
                 this.elem.appendChild(todo.render())
             }
-        })
-
-        // this.render();
+        });
     }
 }
 

@@ -8,7 +8,7 @@
   - [Development](#development)
   - [OS & Version Control](#os--version-control)
 - [**Installation**](#installation)
-  - [Cloning](#cloning)
+  - [Cloning & Running](#cloning--running)
   - [File System](#file-system)
 - [**Usage**](#usage)
   - [Virtual Node](#virtual-node)
@@ -24,7 +24,7 @@
 
 _GEDOM_ is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods. As an example, _GEDOM_ will be use to create a basic **TodoMVC** web application.
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## Tech Stack
 
@@ -48,11 +48,11 @@ Click on badges to get to the code...
 [![GITHUB](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/D4rkJvck/graphql.git)
 [![TRELLO](https://img.shields.io/badge/Trello-0052CC?style=for-the-badge&logo=trello&logoColor=white)]()
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## Installation
 
-### Cloning
+### Cloning & Running
 
 ```bash
 $ git clone http://learn.zone01dakar.sn/git/jefaye/mini-framework
@@ -63,27 +63,27 @@ $ node src/server.js
 ### File System
 
     |
-    + --- src/
-    |       |
-    |       + -- components/
-    |       |       +- input.js
-    |       |       +- item.js
-    |       |       +- list.js
-    |       |
-    |       + -- core/
-    |       |       +- node.js
-    |       |
-    |       +- app.js
-    |       +- index.html
-    |       +- styles.css
+    +--- src/
+    |     |
+    |     +-- components/
+    |     |       + input.js
+    |     |       + item.js
+    |     |       + list.js
+    |     |
+    |     +-- core/
+    |     |       + node.js
+    |     |
+    |     + app.js
+    |     + index.html
+    |     + styles.css
     |
-    +- .gitignore
-    +- audit.todo
-    +- gitify.sh
-    +- LICENSE
-    +- README.md
+    + .gitignore
+    + audit.todo
+    + gitify.sh
+    + LICENSE
+    + README.md
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## Usage
 
@@ -113,7 +113,7 @@ Basically, the properties object would be in this configuration:
 
 Calling the **render()** method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes, content and listeners**, then **add all given children** and finally **return** the created element that can now be append to any element of the **DOM**.
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## Aknowledgements
 
@@ -140,10 +140,10 @@ Calling the **render()** method on an instance of a Virtual Node will **create t
 [![](https://img.shields.io/badge/Zone01-green)](http://learn.zone01dakar.sn/git/)
 [![](https://img.shields.io/badge/Zone01-green)](http://learn.zone01dakar.sn/git/)
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## Source
 
-###### [_Table of Content ⤴️_](#table-of-contents)
+###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## License

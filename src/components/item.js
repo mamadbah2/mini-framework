@@ -7,7 +7,6 @@ export default class TodoItem extends VirtualNode {
             tag: 'li',
             attrs: {
                 class: '',
-                'data-id': '1'
             },
             children: [
                 {
@@ -22,17 +21,14 @@ export default class TodoItem extends VirtualNode {
                                 type: 'checkbox',
                             },
                             listeners: {
-                                onchange: () => {
-                                    // const label = this.elem.querySelector('label')
-                                    // if (this.elem.querySelector('input').checked) {
-                                    //     label.style.textDecoration = 'line-through'
-                                    //     todoList.toggleTodo(label.textContent, "completed")
-                                    // } else {
-                                    //     todoList.toggleTodo(label.textContent, "active")
-                                    //     label.style.textDecoration = 'none'
-                                    // }
-                                    this.elem.checked ? this.state = 'completed' : this.state = 'active';
-                                    console.log(this.state)
+                                onchange: event => {
+                                    event.target.checked
+                                        ? this.state = 'completed'
+                                        : this.state = 'active';
+
+                                    console.log(event.target.checked);
+                                    console.log(this.state);
+                                    todoList.display()
                                 }
                             }
                         },
@@ -46,61 +42,17 @@ export default class TodoItem extends VirtualNode {
                                 class: 'destroy',
                             },
                             listeners: {
-                                onclick: () => this.elem.remove()
+                                onclick: () => {
+                                    this.elem.remove();
+                                    todoList.todos = todoList.todos.filter(todo =>
+                                        todo.elem !== this.elem)
+                                }
                             }
                         }
                     ]
                 }
             ]
-        })
+        });
         this.state = ''
     }
 }
-
-// export class CheckedItem extends VirtualNode {
-//     constructor(input) {
-//         super({
-//             attrs: {
-//                 id: 'item'
-//             },
-//             children: [
-//                 {
-//                     tag: 'input',
-//                     attrs: {
-//                         type: 'checkbox',
-//                         checked: true,
-//                     },
-//                     listeners: {
-//                         onchange: () => {
-//                             const p = this.elem.querySelector('p')
-//                             if (this.elem.querySelector('input').checked) {
-//                                 p.style.textDecoration = 'line-through'
-//                                 todoList.toggleTodo(p.textContent, 'completed')
-//                             } else {
-//                                 todoList.toggleTodo(p.textContent, 'active')
-//                                 this.elem.remove()
-//                             }
-//                         }
-//                     }
-//                 },
-//                 {
-//                     tag: 'p',
-//                     content: input,
-//                     attrs: {
-//                         style: 'text-decoration: line-through'
-//                     }
-//                 },
-//                 {
-//                     tag: 'button',
-//                     attrs: {
-//                         type: 'button',
-//                     },
-//                     content: 'X',
-//                     listeners: {
-//                         onclick: () => this.elem.remove()
-//                     }
-//                 }
-//             ]
-//         })
-//     }
-// }
