@@ -1,4 +1,4 @@
-import VirtualNode from "../core/node.js";
+import VirtualNode from "../../core/node.js";
 
 export default class Link extends VirtualNode {
     constructor(href, text) {
@@ -8,9 +8,6 @@ export default class Link extends VirtualNode {
                 href: href
             },
             content: text,
-            // listeners: {
-            //     onclick: (event) => router.navigate(event, href)
-            // }
         });
     }
 }

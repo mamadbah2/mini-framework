@@ -1,7 +1,7 @@
-import VirtualNode from "../core/node.js";
+import VirtualNode from "../../core/node.js";
 import TodoItem from "./item.js";
-import todoState from "../app.js";
-import router from "../app.js";
+import todoState from "../../app.js";
+import router from "../../app.js";
 
 class TodoList extends VirtualNode {
   constructor() {
@@ -19,9 +19,12 @@ class TodoList extends VirtualNode {
     }
 
     const newTodo = new TodoItem(input);
-    todoState.current.todos.push(newTodo);
+    todoState.set({
+      todos: [...todoState.current.todos, newTodo],
+      counter: todoState.current.counter + 1
+    })
 
-    this.display(todoState.current);
+    console.log(todoState.current)
   }
 
   display(state) {
