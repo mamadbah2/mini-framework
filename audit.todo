@@ -20,9 +20,9 @@ Open the Web Developer Tools (Ctrl+Shift+I) and check for the classes, ids, etc.
 
 Add at least 2 to-dos and select only one of them.
 ✔ If you click on the Active button, do only the unchecked to-dos appear? @done(24-09-11 13:48)
-! And if you click on the Completed button, do only the checked to-dos appear? @blocked(24-09-11 13:48)
+✔ And if you click on the Completed button, do only the checked to-dos appear? @blocked(24-09-11 13:48) @done(24-09-11 20:54)
 ✔ Does a Clear Completed button to-dos appear? @blocked(24-09-11 13:49) @done(24-09-11 19:32)
-! When clicking on the clear completed button, does it remove only the checked to-dos? @blocked(24-09-11 19:21)
+✔ When clicking on the clear completed button, does it remove only the checked to-dos? @blocked(24-09-11 19:21) @done(24-09-11 20:54)
 ✔ When clicking on the Active and Completed buttons, does the URL change? @done(24-09-11 13:49)
 
 Add 3 to-dos to the list and check each one, keeping an eye on the counter of to-dos left to do.

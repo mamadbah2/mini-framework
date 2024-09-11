@@ -22,15 +22,15 @@ class TodoMain extends VirtualNode {
                 class: "toggle-all",
                 type: "checkbox",
               },
-              listeners: {
-                onclick: () => toggleCompleteAll()
-              }
             },
             {
               tag: "label",
               attrs: {
                 class: "toggle-all-label",
                 for: "toggle-all",
+              },
+              listeners: {
+                onclick: () => this.toggleCompleteAll()
               },
               children: ["Mark all as complete"],
             },
@@ -48,7 +48,11 @@ class TodoMain extends VirtualNode {
   }
 
   toggleCompleteAll() {
-    if (todoState.current.counter.active !== 0) {
+
+    //DEBUG:
+    console.log("toggleCompleteAll");
+
+    if (todoState.current.counter.active != 0) {
       todoState.set({
         todos: todoState.current.todos.map((todo) => {
           return {...todo, state: {...todo.state, completed: true } };
