@@ -14,35 +14,35 @@ Open the todoMVC project and compare it to other todoMVC project (example).
 Open the Web Developer Tools (Ctrl+Shift+I) and check for the classes, ids, etc.
 ✔ Does it correctly correspond to those in the examples? @blocked(24-09-09 10:59) @done(24-09-11 13:48)
 ✔ Can you add a to-do element to the to-do list? @done(24-09-09 10:35)
-! When you add a to-do element to the list, does the footer (element with class footer) appear as in other examples? @blocked(24-09-09 10:59)
+✔ When you add a to-do element to the list, does the footer (element with class footer) appear as in other examples? @blocked(24-09-09 10:59) @done(24-09-11 19:16)
 ✔ Can you check/uncheck a to-do element on the list? @done(24-09-09 10:35)
 ✔ Can you remove a to-do element off the list? @done(24-09-09 10:35)
 
 Add at least 2 to-dos and select only one of them.
 ✔ If you click on the Active button, do only the unchecked to-dos appear? @done(24-09-11 13:48)
 ! And if you click on the Completed button, do only the checked to-dos appear? @blocked(24-09-11 13:48)
-! Does a Clear Completed button to-dos appear? @blocked(24-09-11 13:49)
-☐ When clicking on the clear completed button, does it remove only the checked to-dos?
+✔ Does a Clear Completed button to-dos appear? @blocked(24-09-11 13:49) @done(24-09-11 19:32)
+! When clicking on the clear completed button, does it remove only the checked to-dos? @blocked(24-09-11 19:21)
 ✔ When clicking on the Active and Completed buttons, does the URL change? @done(24-09-11 13:49)
 
 Add 3 to-dos to the list and check each one, keeping an eye on the counter of to-dos left to do.
-! Does the counter change accordingly to your actions? @blocked(24-09-09 11:00)
+✔ Does the counter change accordingly to your actions? @blocked(24-09-09 11:00) @done(24-09-11 19:20)
 ! If you double click a to-do element on the list can you edit that element? @blocked(24-09-11 13:49)
 
 Basic:
 
-☐ Does the code obey the good practices?
+✔ Does the code obey the good practices? @done(24-09-11 19:21)
 
 Bonus:
 
-☐ Is the performance similar both in the student todoMVC and other examples?
-☐ Is it easier to handle the DOM using the framework than it is to use plain HTML and JS?
-☐ Is it easier to handle the routing in JS using the framework?
-☐ Does the project runs quickly and effectively? (Favoring recursivity, no unnecessary data requests, etc...)
-☐ Is the code using asynchronicity to increase performance?
-☐ Do you think this project is well done in general?
+✔ Is the performance similar both in the student todoMVC and other examples? @done(24-09-11 19:33)
+✔ Is it easier to handle the DOM using the framework than it is to use plain HTML and JS? @done(24-09-11 19:33)
+✔ Is it easier to handle the routing in JS using the framework? @done(24-09-11 19:33)
+✔ Does the project runs quickly and effectively? (Favoring recursivity, no unnecessary data requests, etc...) @done(24-09-11 19:33)
+✘ Is the code using asynchronicity to increase performance? @cancelled(24-09-11 19:33)
+✔ Do you think this project is well done in general? @done(24-09-11 19:34)
 
 Social:
 
-☐ Did you learn anything from this project?
-☐ Would you recommend/nominate this program as an example for the rest of the school?
+✔ Did you learn anything from this project? @done(24-09-11 19:34)
+⭘ Would you recommend/nominate this program as an example for the rest of the school? @started(24-09-11 19:34)

@@ -22,7 +22,7 @@ export default class TodoItem extends VirtualNode {
                 type: "checkbox",
               },
               listeners: {
-                onchange: (event) => this.toggle(event),
+                onchange: (event) => this.toggleComplete(event),
               },
             },
             {
@@ -38,7 +38,7 @@ export default class TodoItem extends VirtualNode {
                 class: "destroy",
               },
               listeners: {
-                onclick: () => this.destroy()
+                onclick: () => this.destroy(),
               },
             },
           ],
@@ -49,44 +49,66 @@ export default class TodoItem extends VirtualNode {
     this.state = {
       filter: "active",
       completed: false,
-      editing: false
+      editing: false,
     };
   }
 
-  toggle(event) {
+  toggleComplete(event) {
     this.state.completed = event.target.checked;
 
     if (this.state.completed) {
       this.elem.classList.add("completed");
       this.state.filter = "completed";
-      todoState.set({ counter: todoState.current.counter - 1 });
+      todoState.set({
+        counter: {
+          active: todoState.current.counter.active - 1,
+          completed: todoState.current.counter.completed + 1,
+        },
+      });
     } else {
       this.elem.classList.remove("completed");
       this.state.filter = "active";
-      todoState.set({ counter: todoState.current.counter + 1 });
+      todoState.set({
+        counter: {
+          active: todoState.current.counter.active + 1,
+          completed: todoState.current.counter.completed - 1,
+        },
+      });
     }
   }
 
   edit() {
     this.state.editing = true;
     this.elem.classList.add("editing");
-    this.children[0].elem.display = 'none'
+    this.children[0].elem.display = "none";
     this.elem.classList.remove("editing");
     this.state.editing = false;
-    this.elem = new TodoItem('New Todo').render();
-    this.children[0].elem.display = 'none'
+    this.elem = new TodoItem("New Todo").render();
+    this.children[0].elem.display = "none";
   }
 
   destroy() {
-    if (!this.state.completed) {
-      todoState.set({counter: todoState.current.counter - 1})
-    }
     this.elem.remove();
+
     todoState.set({
-      todos: todoState.current.todos.filter(
-        (todo) => todo.elem !== this.elem
-      ),
+      todos: todoState.current.todos.filter((todo) => todo.elem !== this.elem),
     });
-    console.log(todoState.current.todos)
+
+    this.state.completed
+      ? todoState.set({
+          counter: {
+            ...todoState.current.counter,
+            completed: todoState.current.counter.completed - 1,
+          },
+        })
+      : todoState.set({
+          counter: {
+            ...todoState.current.counter,
+            active: todoState.current.counter.active - 1,
+          },
+        });
+        
+    // DEBUG:
+    console.log('After Destroy Todo', todoState.current.counter);
   }
 }

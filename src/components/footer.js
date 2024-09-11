@@ -1,3 +1,5 @@
+import Link from './atoms/link.js'
+
 import VirtualNode from "../core/node.js";
 
 export default new VirtualNode({
@@ -18,13 +20,7 @@ export default new VirtualNode({
       tag: "p",
       children: [
         "Part of ",
-        {
-          tag: "a",
-          attrs: {
-            href: "https://www.zone01dakar.sn",
-          },
-          children: ["Zone01 Dakar"],
-        }
+        new Link('https://todomvc.com/', 'TodoMVC')
       ],
     },
   ],

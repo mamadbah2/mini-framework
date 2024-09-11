@@ -1,5 +1,5 @@
 import VirtualNode from "../../core/node.js";
-import todoState from "../../core/state.js";
+import todoState from "../../app.js";
 import todoList from "../molecules/todo-list.js";
 
 class TodoMain extends VirtualNode {
@@ -22,6 +22,9 @@ class TodoMain extends VirtualNode {
                 class: "toggle-all",
                 type: "checkbox",
               },
+              listeners: {
+                onclick: () => toggleCompleteAll()
+              }
             },
             {
               tag: "label",
@@ -42,6 +45,20 @@ class TodoMain extends VirtualNode {
     state.todos.length > 0
       ? (this.elem.style.display = "block")
       : (this.elem.style.display = "none");
+  }
+
+  toggleCompleteAll() {
+    if (todoState.current.counter.active !== 0) {
+      todoState.set({
+        todos: todoState.current.todos.map((todo) => {
+          return {...todo, state: {...todo.state, completed: true } };
+        }),
+        counter: {
+          active: 0,
+          completed: todoState.current.todos.length,
+        },
+      });
+    }
   }
 }
 

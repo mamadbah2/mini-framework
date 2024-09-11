@@ -1,6 +1,8 @@
 import VirtualNode from "../../core/node.js";
-import todoState from "../../core/state.js";
+import todoState from "../../app.js";
 import Link from "../atoms/link.js";
+import clearCompleted from '../atoms/clear-completed.js';
+import todoCount from '../atoms/todo-count.js';
 
 class TodoFooter extends VirtualNode {
   constructor() {
@@ -11,19 +13,7 @@ class TodoFooter extends VirtualNode {
         style: "display: none;",
       },
       children: [
-        {
-          tag: "span",
-          attrs: {
-            class: "todo-count",
-          },
-          children: [
-            {
-              tag: "strong",
-              children: ["0"],
-            },
-            " item left",
-          ],
-        },
+        todoCount,
         {
           tag: "ul",
           attrs: {
@@ -44,17 +34,7 @@ class TodoFooter extends VirtualNode {
             },
           ],
         },
-        {
-          tag: "button",
-          attrs: {
-            class: "clear-completed",
-            // style: 'display: none'
-          },
-          listeners: {
-            onclick: () => this.clearCompleted(),
-          },
-          children: ["Clear completed"],
-        },
+        clearCompleted
       ],
     });
   }
@@ -63,12 +43,6 @@ class TodoFooter extends VirtualNode {
     state.todos.length > 0
       ? (this.elem.style.display = "block")
       : (this.elem.style.display = "none");
-  }
-
-  clearCompleted() {
-    todoState.set({
-      todos: todoState.current.todos.filter((todo) => !todo.state.completed),
-    });
   }
 }
 
