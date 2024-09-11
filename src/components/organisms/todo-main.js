@@ -29,7 +29,7 @@ class TodoMain extends VirtualNode {
                 class: "toggle-all-label",
                 for: "toggle-all",
               },
-              content: "Mark all as complete",
+              children: ["Mark all as complete"],
             },
           ],
         },

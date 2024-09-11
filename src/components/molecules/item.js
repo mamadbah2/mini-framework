@@ -27,10 +27,10 @@ export default class TodoItem extends VirtualNode {
             },
             {
               tag: "label",
-              content: input,
               listeners: {
                 ondblclick: () => this.edit(),
               },
+              children: [input],
             },
             {
               tag: "button",
@@ -70,10 +70,11 @@ export default class TodoItem extends VirtualNode {
   edit() {
     this.state.editing = true;
     this.elem.classList.add("editing");
-    alert('Please enter...')
+    this.children[0].elem.display = 'none'
     this.elem.classList.remove("editing");
     this.state.editing = false;
     this.elem = new TodoItem('New Todo').render();
+    this.children[0].elem.display = 'none'
   }
 
   destroy() {

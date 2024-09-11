@@ -1,5 +1,5 @@
-import VirtualNode from '../../core/node.js'
-import todoList from '../molecules/todo-list.js'
+import VirtualNode from "../../core/node.js";
+import todoList from "../molecules/todo-list.js";
 
 class TodoHeader extends VirtualNode {
   constructor() {
@@ -11,7 +11,7 @@ class TodoHeader extends VirtualNode {
       children: [
         {
           tag: "h1",
-          content: "todos",
+          children: ["todos"],
         },
 
         {

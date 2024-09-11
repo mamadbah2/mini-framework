@@ -16,12 +16,12 @@ class TodoFooter extends VirtualNode {
           attrs: {
             class: "todo-count",
           },
-          content: "item left",
           children: [
             {
               tag: "strong",
-              content: "0",
+              children: ["0"],
             },
+            " item left",
           ],
         },
         {
@@ -50,10 +50,10 @@ class TodoFooter extends VirtualNode {
             class: "clear-completed",
             // style: 'display: none'
           },
-          content: "Clear completed",
           listeners: {
-            onclick: () => this.clearCompleted()
+            onclick: () => this.clearCompleted(),
           },
+          children: ["Clear completed"],
         },
       ],
     });
@@ -67,10 +67,8 @@ class TodoFooter extends VirtualNode {
 
   clearCompleted() {
     todoState.set({
-      todos: todoState.current.todos.filter(
-        (todo) => !todo.state.completed
-      )
-    })
+      todos: todoState.current.todos.filter((todo) => !todo.state.completed),
+    });
   }
 }
 
