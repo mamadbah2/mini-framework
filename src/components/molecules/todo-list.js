@@ -21,7 +21,7 @@ class TodoList extends VirtualNode {
     const newTodo = new TodoItem(input);
     todoState.set({
       todos: [...todoState.current.todos, newTodo],
-      counter: todoState.current.counter + 1
+      counter: todoState.current.todos.length + 1
     })
 
     console.log(todoState.current)

@@ -2,17 +2,22 @@ import Router from "./core/router.js";
 import State from "./core/state.js";
 import TodoApp from "./components/app-todo.js";
 import Footer from "./components/footer.js";
+import todoMain from "./components/organisms/todo-main.js";
+import todoFooter from "./components/organisms/todo-footer.js";
 import todoList from "./components/molecules/todo-list.js";
 
 //----------------------------------------------------------------
 
 // Set the state management of the application
-// and subscribe initial callbacks.
 const todoState = new State({
   todos: [],
   filter: "all",
   counter: 0
 });
+
+// Subscribe initial callbacks.
+todoState.subscribe(todoMain.toggleDisplay.bind(todoMain));
+todoState.subscribe(todoFooter.toggleDisplay.bind(todoFooter));
 todoState.subscribe(todoList.display.bind(todoList));
 
 //----------------------------------------------------------------

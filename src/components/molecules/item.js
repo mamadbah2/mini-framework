@@ -29,7 +29,7 @@ export default class TodoItem extends VirtualNode {
               tag: "label",
               content: input,
               listeners: {
-                ondblclick: (event) => this.edit(event),
+                ondblclick: () => this.edit(),
               },
             },
             {
@@ -38,21 +38,18 @@ export default class TodoItem extends VirtualNode {
                 class: "destroy",
               },
               listeners: {
-                onclick: () => {
-                  this.elem.remove();
-                  todoState.current.todos = todoState.current.todos.filter(
-                    (todo) => todo.elem !== this.elem
-                  );
-                },
+                onclick: () => this.destroy()
               },
             },
           ],
         },
       ],
     });
+
     this.state = {
       filter: "active",
       completed: false,
+      editing: false
     };
   }
 
@@ -62,15 +59,33 @@ export default class TodoItem extends VirtualNode {
     if (this.state.completed) {
       this.elem.classList.add("completed");
       this.state.filter = "completed";
-      todoState.set({ counter: todoState.current.counter-- });
+      todoState.set({ counter: todoState.current.counter - 1 });
     } else {
       this.elem.classList.remove("completed");
       this.state.filter = "active";
-      todoState.set({ counter: todoState.current.counter++ });
+      todoState.set({ counter: todoState.current.counter + 1 });
     }
   }
 
-  edit(event) {
+  edit() {
+    this.state.editing = true;
     this.elem.classList.add("editing");
+    alert('Please enter...')
+    this.elem.classList.remove("editing");
+    this.state.editing = false;
+    this.elem = new TodoItem('New Todo').render();
+  }
+
+  destroy() {
+    if (!this.state.completed) {
+      todoState.set({counter: todoState.current.counter - 1})
+    }
+    this.elem.remove();
+    todoState.set({
+      todos: todoState.current.todos.filter(
+        (todo) => todo.elem !== this.elem
+      ),
+    });
+    console.log(todoState.current.todos)
   }
 }

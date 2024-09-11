@@ -8,7 +8,7 @@ class TodoMain extends VirtualNode {
       tag: "main",
       attrs: {
         class: "main",
-        // style: 'display: none;'
+        style: "display: none;",
       },
       children: [
         {
@@ -37,6 +37,12 @@ class TodoMain extends VirtualNode {
       ],
     });
   }
+
+  toggleDisplay(state) {
+    state.todos.length > 0
+      ? (this.elem.style.display = "block")
+      : (this.elem.style.display = "none");
+  }
 }
 
-export default new TodoMain()
+export default new TodoMain();
