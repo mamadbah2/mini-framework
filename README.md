@@ -143,6 +143,8 @@ Calling the **render()** method on an instance of a Virtual Node will **create t
 
 ## Sources
 
+[![MEDIUM](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@prathiba2796/react-native-best-practices-for-organizing-code-with-atomic-folder-structure-131858653eb1)
+
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## License

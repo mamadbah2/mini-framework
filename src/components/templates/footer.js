@@ -1,6 +1,6 @@
-import Link from './atoms/link.js'
+import Link from '../atoms/link.js'
 
-import VirtualNode from "../core/node.js";
+import VirtualNode from "../../core/node.js";
 
 export default new VirtualNode({
   tag: "footer",
