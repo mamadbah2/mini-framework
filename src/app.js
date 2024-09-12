@@ -1,5 +1,6 @@
 import Router from "./core/router.js";
 import State from "./core/state.js";
+import ErrorPage from './components/pages/error.js';
 import TodoApp from "./components/templates/app-todo.js";
 import Footer from "./components/templates/footer.js";
 import todoMain from "./components/organisms/todo-main.js";
@@ -49,7 +50,7 @@ router.add("/completed", () => {
 // Render the initial Page with all components.
 document.body.append(
    TodoApp.render(),
-   Footer.render()
+   Footer.render(),
 );
 
 export default todoState

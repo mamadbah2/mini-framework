@@ -78,13 +78,7 @@ export default class TodoItem extends VirtualNode {
   }
 
   edit() {
-    this.state.editing = true;
-    this.elem.classList.add("editing");
-    this.children[0].elem.display = "none";
-    this.elem.classList.remove("editing");
-    this.state.editing = false;
-    this.elem = new TodoItem("New Todo").render();
-    this.children[0].elem.display = "none";
+    // TODO:
   }
 
   destroy() {

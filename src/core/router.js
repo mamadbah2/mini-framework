@@ -1,6 +1,9 @@
+import ErrorPage from '../components/pages/error.js'
+
 export default class Router {
   constructor() {
     this.routes = {};
+    window.onload = this.navigate.bind(this);
     window.onhashchange = this.navigate.bind(this);
   }
 
@@ -11,7 +14,7 @@ export default class Router {
 
   // Triggered whenever the address link is changed.
   navigate() {
-    this.currentRoute = window.location.hash.slice(1) || "/";
+    this.currentRoute = window.location.hash.slice(1) || '/';
     this.#handle(this.currentRoute);
   }
 
@@ -20,6 +23,11 @@ export default class Router {
   #handle(route) {
     this.routes[route]
       ? this.routes[route]()
-      : console.error("404 - Not Found");
+      : this.#error();
+  }
+
+  #error() {
+    document.body.innerHTML = '',
+    document.body.appendChild(new ErrorPage('404', 'File not found!').render())
   }
 }

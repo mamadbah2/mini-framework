@@ -1,7 +1,6 @@
 import VirtualNode from "../../core/node.js";
-import TodoItem from "./item.js";
 import todoState from "../../app.js";
-import router from "../../app.js";
+import TodoItem from "./item.js";
 
 class TodoList extends VirtualNode {
   constructor() {
