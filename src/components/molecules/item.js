@@ -90,18 +90,31 @@ export default class TodoItem extends VirtualNode {
       attrs: {
         class: "edit",
       },
+      listeners: {
+        onchange: (event) => {
+          if (event.target.value.trim() !== "") {
+            label.innerHTML = event.target.value;
+            this.elem.classList.remove("editing");
+            this.state.editing = false;
+            view.style.display = "block";
+            edit.elem.remove();
+          }
+        },
+        onblur: (event) => {
+          if (event.target.value.trim() !== "") {
+            label.innerHTML = event.target.value;
+          }
+          this.elem.classList.remove("editing");
+          this.state.editing = false;
+          view.style.display = "block";
+          edit.elem.remove();
+        },
+      },
     });
 
     this.elem.appendChild(edit.render());
-    
-    edit.elem.focus()
-    edit.elem.onchange = (event) => {
-      label.innerHTML = event.target.value;
-      this.elem.classList.remove("editing");
-      this.state.editing = false;
-      view.style.display = "block";
-      edit.elem.remove()
-    };
+    edit.elem.focus();
+    edit.elem.value = label.innerHTML
   }
 
   destroy() {
@@ -124,8 +137,5 @@ export default class TodoItem extends VirtualNode {
             active: todoState.current.counter.active - 1,
           },
         });
-
-    // DEBUG:
-    console.log("After Destroy Todo", todoState.current.counter);
   }
 }

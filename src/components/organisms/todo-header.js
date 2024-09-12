@@ -23,8 +23,10 @@ class TodoHeader extends VirtualNode {
           },
           listeners: {
             onchange: (event) => {
-              todoList.addTodo(event.target.value);
-              event.target.value = "";
+              if(event.target.value.trim() !== '') {
+                todoList.addTodo(event.target.value);
+                event.target.value = '';
+              }
             },
           },
         },

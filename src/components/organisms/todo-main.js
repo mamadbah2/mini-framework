@@ -23,7 +23,7 @@ class TodoMain extends VirtualNode {
                 type: "checkbox",
               },
               listeners: {
-                onchange: (event) => this.toggleCompleteAll(),
+                onchange: (event) => this.toggleCompleteAll()
               },
             },
             {
@@ -33,7 +33,7 @@ class TodoMain extends VirtualNode {
                 for: "toggle-all",
               },
               listeners: {
-                onclick: () => document.querySelector(".toggle-all").click(),
+                onclick: () => document.querySelector('.toggle-all').click()
               },
               children: ["Mark all as complete"],
             },
@@ -51,14 +51,25 @@ class TodoMain extends VirtualNode {
   }
 
   toggleCompleteAll() {
-    todoState.set({
-      todos: [
-        ...todoState.current.todos.map((todo) => {
-          todo.elem.querySelector(".toggle").click();
-          return todo;
-        }),
-      ],
-    });
+    if (todoState.current.counter.active != 0) {
+      todoState.set({
+        todos: [...todoState.current.todos.map((todo) => {
+          if (!todo.state.completed) {
+            todo.elem.querySelector('.toggle').click()
+          }
+          return todo
+        })]
+      });
+    } else {
+      todoState.set({
+        todos: [...todoState.current.todos.map((todo) => {
+          if (todo.state.completed) {
+            todo.elem.querySelector('.toggle').click()
+          }
+          return todo
+        })]
+      });
+    }
   }
 }
 
