@@ -13,7 +13,6 @@ class TodoHeader extends VirtualNode {
           tag: "h1",
           children: ["todos"],
         },
-
         {
           tag: "input",
           attrs: {
@@ -23,9 +22,9 @@ class TodoHeader extends VirtualNode {
           },
           listeners: {
             onchange: (event) => {
-              if(event.target.value.trim() !== '') {
+              if (event.target.value.trim() !== "") {
                 todoList.addTodo(event.target.value);
-                event.target.value = '';
+                event.target.value = "";
               }
             },
           },

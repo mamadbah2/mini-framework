@@ -1,5 +1,4 @@
 import VirtualNode from "../../core/node.js";
-import todoState from "../../app.js";
 import todoHeader from "../organisms/todo-header.js";
 import todoMain from "../organisms/todo-main.js";
 import todoFooter from "../organisms/todo-footer.js";

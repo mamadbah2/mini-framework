@@ -30,9 +30,6 @@ class ClearCompleted extends VirtualNode {
         completed: 0,
       },
     });
-    
-    // DEBUG:
-    console.log('After Clear Completed', todoState.current.counter);
   }
 }
 

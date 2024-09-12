@@ -22,7 +22,10 @@
 
 ## Description
 
-_GEDOM_ is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods. As an example, _GEDOM_ will be use to create a basic [**TodoMVC**](https://todomvc.com/) web application.
+_GEDOM_ is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods.  
+It also uses a global **State Management** to have a control over every changes in the application.  
+It finally uses a **Router** to make sure the suitable components are rendered in the current adrress.  
+As an example, _GEDOM_ will be use to create a basic [**TodoMVC**](https://todomvc.com/) web application.
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
@@ -66,16 +69,46 @@ $ node src/server.js
     +--- src/
     |     |
     |     +-- components/
-    |     |       + input.js
-    |     |       + item.js
-    |     |       + list.js
+    |     |     |
+    |     |     +-- atoms/
+    |     |     |     + atoms.md
+    |     |     |     + clear-completed.js
+    |     |     |     + link.js
+    |     |     |     + text.js
+    |     |     |     + todo-count.js
+    |     |     |
+    |     |     +-- molecules/
+    |     |     |     + items.js
+    |     |     |     + molecules.md
+    |     |     |     + todo-list.js
+    |     |     |
+    |     |     +-- organisms/
+    |     |     |     + organisms.md
+    |     |     |     + todo-footer.js
+    |     |     |     + todo-header.js
+    |     |     |     + todo-main.js
+    |     |     |
+    |     |     +-- pages/
+    |     |     |     + error.js
+    |     |     |     + pages.md
+    |     |     |
+    |     |     +-- templates/
+    |     |           + app-todo.js
+    |     |           + footer.js
+    |     |           + templates.md
     |     |
     |     +-- core/
-    |     |       + node.js
+    |     |     + node.js
+    |     |     + router.js
+    |     |     + state.js
+    |     |
+    |     +-- styles/
+    |     |     + error.js
+    |     |     + index.js
     |     |
     |     + app.js
     |     + index.html
-    |     + styles.css
+    |     + server.js
     |
     + .gitignore
     + audit.todo
@@ -104,13 +137,164 @@ Basically, the properties object would be in this configuration:
       // ...
     },
     children: [
-      // Virtual Node || Properties object
+      // VirtualNode || Object || String
       // ...
     ]
   }
 ```
 
-Calling the **render()** method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes, content and listeners**, then **add all given children** and finally **return** the created element that can now be append to any element of the **DOM**.
+Calling the **render()** method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes and listeners**, then **add all given children** of one of these types:
+
+**virtual node**
+```js
+  const TodoApp = new VirtualNode({
+    tag: "section",
+    attrs: {
+      class: "todoapp",
+    },
+    children: [
+      todoHeader,
+      todoMain,
+      todoFooter
+    ],
+  });
+```
+
+**object**
+
+```js
+  class TodoHeader extends VirtualNode {
+    constructor() {
+      super({
+        tag: "header",
+        attrs: {
+          class: "header",
+        },
+        children: [
+          {
+            tag: "h1",
+            children: ["todos"],
+          },
+          {
+            tag: "input",
+            attrs: {
+              class: "new-todo",
+              placeholder: "What needs to be done?",
+              autofocus: "",
+            },
+            listeners: {
+              onchange: event => {
+                if (event.target.value.trim() !== "") {
+                  todoList.addTodo(event.target.value);
+                  event.target.value = "";
+                }
+              },
+            },
+          },
+        ],
+      });
+    }
+  }
+```
+
+**string**
+
+```js
+  export default new VirtualNode({
+    tag: "footer",
+    attrs: {
+      class: "info",
+    },
+    children: [
+      {
+        tag: "p",
+        children: [
+          "Double-click to edit  a todo"
+        ],
+      },
+      {
+        tag: "p",
+        children: [
+          "Created by the Todo01   team"
+        ],
+      },
+      {
+        tag: "p",
+        children: [
+          "Part of ",
+          new Link ("https://todomvc.com/", "TodoMVC")
+        ],
+      },
+    ],
+  });
+```
+
+Finally, the VirtualNode class will **returns** the created element that can now be append to any element of the **DOM**.
+
+
+### [State](./src/core/state.js)
+
+The State of the application is set using an object that can contain any sort of data. The power of the state manager resides in the facts that it is the **ONE** source of truth for the entire application.  
+First, an instance of the **State** class is initialized with all data of the application that can be changed by the components logic.  
+
+```js
+  const todoState = new State({
+    todos: [],
+    filter: "all",
+    counter: {
+      active: 0,
+      completed: 0,
+    }
+  });
+```
+
+The **subscribe()** method will basically add any **funtion**, **method** or **callback** that needs to update one or more elements of the application.
+
+```js
+  todoState.subscribe(todoMain.toggleDisplay.bind(todoMain));
+  todoState.subscribe(todoFooter.toggleDisplay.bind(todoFooter));
+  todoState.subscribe(todoList.display.bind(todoList));
+  todoState.subscribe(clearCompleted.toggleDisplay.bind(clearCompleted));
+  todoState.subscribe(todoCount.refresh.bind(todoCount));
+```
+
+Instead of changing the element directly, the modifications will be done in the State using the **set()** method.  
+The method contains a private method (**#notify()**) that will call all the subscribed functions, which will update all elements without needing to refresh the entire page/template.  
+
+```js
+    todoState.set({
+      todos: todoState.current.todos.filter(todo => !todo.state.completed),
+      counter: {
+        ...todoState.current.counter,
+        completed: 0,
+      },
+    });
+```
+
+Optionally, the **set()** method can take a callback as an argument for more complex operations.
+
+### [Router](./src/core/router.js)
+
+The Router as the name implies is supposed to in conjunction with the **State** manager in order to determine which components will be rendered given the current URI of the address.  
+Once the router instance is created, the routes are registered using the **add()** method that takes the endpoint of the URL and the handler that basically apply the rendering of the allowed components.
+
+```js
+  const router = new Router()
+  router.add("/", () => {
+    todoState.set({ filter: "all" });
+  })
+
+  router.add("/active", () => {
+    todoState.set({ filter: "active" });
+  });
+
+  router.add("/completed", () => {
+    todoState.set({ filter: "completed" });
+  });
+```
+
+Whenever the address changes, the router get the resulting URL and change the state of the application so it can take care of the rest.  
+The URL is supposed to be a hash link so it won't redirect to a different page while avoiding page reload.
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
@@ -126,10 +310,12 @@ Calling the **render()** method on an instance of a Virtual Node will **create t
 ### Peers
 
 [![eibounda](https://img.shields.io/badge/Zone01-eibounda-blue)](http://learn.zone01dakar.sn/git/eibounda)
+[![babacandiaye](https://img.shields.io/badge/Zone01-babacandiaye-blue)](http://learn.zone01dakar.sn/git/babacandiaye)
+[![mbadiao](https://img.shields.io/badge/Zone01-mbadiao-blue)](http://learn.zone01dakar.sn/git/mbadiao)
 
 ### Testers
 
-[![](https://img.shields.io/badge/Zone01-red)](http://learn.zone01dakar.sn/git/)
+[![moustapndiaye](https://img.shields.io/badge/Zone01-moustapndiaye-red)](http://learn.zone01dakar.sn/git/moustapndiaye)
 
 ### Auditors
 

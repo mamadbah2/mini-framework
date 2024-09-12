@@ -1,5 +1,5 @@
 import VirtualNode from "../../core/node.js";
-import Link from '../atoms/link.js'
+import Link from "../atoms/link.js";
 
 export default new VirtualNode({
   tag: "footer",
@@ -17,10 +17,7 @@ export default new VirtualNode({
     },
     {
       tag: "p",
-      children: [
-        "Part of ",
-        new Link('https://todomvc.com/', 'TodoMVC')
-      ],
+      children: ["Part of ", new Link("https://todomvc.com/", "TodoMVC")],
     },
   ],
 });

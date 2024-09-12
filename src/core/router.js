@@ -3,8 +3,8 @@ import ErrorPage from '../components/pages/error.js'
 export default class Router {
   constructor() {
     this.routes = {};
-    window.onload = this.navigate.bind(this);
-    window.onhashchange = this.navigate.bind(this);
+    window.onload = this.#navigate.bind(this);
+    window.onhashchange = this.#navigate.bind(this);
   }
 
   // Register a new route with its associated handler.
@@ -13,7 +13,7 @@ export default class Router {
   }
 
   // Triggered whenever the address link is changed.
-  navigate() {
+  #navigate() {
     this.currentRoute = window.location.hash.slice(1) || '/';
     this.#handle(this.currentRoute);
   }

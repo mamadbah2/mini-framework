@@ -25,9 +25,6 @@ class TodoList extends VirtualNode {
         active: todoState.current.counter.active + 1,
       }
     });
-    
-    // DEBUG:
-    console.log('After New Todo: ', todoState.current.counter)
   }
 
   display(state) {
