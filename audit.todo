@@ -4,9 +4,9 @@ Functional:
 
 Open the documentation file.
 ✔ Is the documentation written in a markdown file? @done(24-08-05 16:21)
-☐ Does the documentation contain a top-level overview of the framework's features?
-☐ Does the documentation contain an explanation and code examples on how to create an element, add attributes to an element, create an event and nest elements?
-☐ Does the documentation contain an explanation on how the framework works?
+✔ Does the documentation contain a top-level overview of the framework's features? @done(24-09-14 19:10)
+✔ Does the documentation contain an explanation and code examples on how to create an element, add attributes to an element, create an event and nest elements? @done(24-09-13 15:46)
+✔ Does the documentation contain an explanation on how the framework works? @done(24-09-13 15:46)
 
 Open the todoMVC project and compare it to other todoMVC project (example).
 ✔ Does it contain every element as the other todoMVCs examples? @blocked(24-09-09 10:32) @done(24-09-11 12:31)
@@ -45,4 +45,4 @@ Bonus:
 Social:
 
 ✔ Did you learn anything from this project? @done(24-09-11 19:34)
-⭘ Would you recommend/nominate this program as an example for the rest of the school? @started(24-09-11 19:34)
+✔ Would you recommend/nominate this program as an example for the rest of the school? @started(24-09-11 19:34) @done(24-09-14 19:10) @lasted(2d23h36m22s)
