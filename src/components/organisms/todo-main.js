@@ -55,7 +55,7 @@ class TodoMain extends VirtualNode {
       todoState.set({
         todos: [...todoState.current.todos.map((todo) => {
           if (!todo.state.completed) {
-            todo.elem.querySelector('.toggle').click()
+            (todo.elem || todo.render()).querySelector('.toggle').click()
           }
           return todo
         })]

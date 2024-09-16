@@ -1,6 +1,6 @@
 import ErrorPage from '../components/pages/error.js'
 
-export default class Router {
+class Router {
   constructor() {
     this.routes = {};
     window.onload = this.#navigate.bind(this);
@@ -31,3 +31,5 @@ export default class Router {
     document.body.appendChild(new ErrorPage('404', 'File not found!').render())
   }
 }
+
+export default new Router();

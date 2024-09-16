@@ -1,4 +1,4 @@
-import Router from "./core/router.js";
+import router from "./core/router.js";
 import State from "./core/state.js";
 import ErrorPage from './components/pages/error.js';
 import TodoApp from "./components/templates/app-todo.js";
@@ -32,7 +32,10 @@ todoState.subscribe(todoCount.refresh.bind(todoCount));
 
 // Set the routes of the application with
 // their respective associated handlers.
-const router = new Router()
+// The handlers set the filter property
+// of the state object. The state will then
+// notify the subscribed handlers to render the
+// corresponding components.
 router.add("/", () => {
   todoState.set({ filter: "all" });
 })
