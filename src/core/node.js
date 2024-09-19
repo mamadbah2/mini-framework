@@ -47,7 +47,7 @@ export default class VirtualNode {
             child = new VirtualNode(child)
         }
                 
-        this.elem.appendChild(child.render())
+        this.elem.appendChild(child.elem || child.render())
     }
 
     // Empty the element first,

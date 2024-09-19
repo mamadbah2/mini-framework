@@ -23,7 +23,7 @@ class TodoMain extends VirtualNode {
                 type: "checkbox",
               },
               listeners: {
-                onchange: (event) => this.toggleCompleteAll()
+                onchange: (event) => this.toggleAll()
               },
             },
             {
@@ -50,7 +50,7 @@ class TodoMain extends VirtualNode {
       : (this.elem.style.display = "none");
   }
 
-  toggleCompleteAll() {
+  toggleAll() {
     if (todoState.current.counter.active != 0) {
       todoState.set({
         todos: [...todoState.current.todos.map((todo) => {

@@ -1,6 +1,9 @@
 import VirtualNode from "../../core/node.js";
 import todoList from "./todo-list.js";
 import todoState from "../../core/state.js";
+import Input from "../atoms/input.js";
+import Label from "../atoms/label.js";
+import Button from "../atoms/button.js";
 
 export default class TodoItem extends VirtualNode {
   constructor(input) {
@@ -15,32 +18,9 @@ export default class TodoItem extends VirtualNode {
             class: "view",
           },
           children: [
-            {
-              tag: "input",
-              attrs: {
-                class: "toggle",
-                type: "checkbox",
-              },
-              listeners: {
-                onchange: (event) => this.toggleComplete(event),
-              },
-            },
-            {
-              tag: "label",
-              listeners: {
-                ondblclick: () => this.edit(),
-              },
-              children: [input],
-            },
-            {
-              tag: "button",
-              attrs: {
-                class: "destroy",
-              },
-              listeners: {
-                onclick: () => this.destroy(),
-              },
-            },
+            new Input("toggle", (event) => this.toggle(event), "checkbox"),
+            new Label("toggle-label", input, { ondblclick: () => this.edit() }),
+            new Button("destroy", () => this.destroy()),
           ],
         },
       ],
@@ -52,10 +32,10 @@ export default class TodoItem extends VirtualNode {
       editing: false,
     };
   }
-  
+
   //------------------------------------------------------------------------------
-  
-  toggleComplete(event) {
+
+  toggle(event) {
     this.state.completed = event.target.checked;
 
     if (this.state.completed) {
@@ -78,7 +58,7 @@ export default class TodoItem extends VirtualNode {
       });
     }
   }
-  
+
   //------------------------------------------------------------------------------
 
   edit() {
@@ -94,7 +74,7 @@ export default class TodoItem extends VirtualNode {
       attrs: {
         class: "edit",
       },
-      listeners: {
+      listeners: { // OPTIMIZE: Repeating these lines if absolutely disgusting...
         onchange: (event) => {
           if (event.target.value.trim() !== "") {
             label.innerHTML = event.target.value;
@@ -118,7 +98,7 @@ export default class TodoItem extends VirtualNode {
 
     this.elem.appendChild(edit.render());
     edit.elem.focus();
-    edit.elem.value = label.innerHTML
+    edit.elem.value = label.innerHTML;
   }
 
   //------------------------------------------------------------------------------

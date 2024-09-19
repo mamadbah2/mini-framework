@@ -12,28 +12,32 @@ class TodoList extends VirtualNode {
     });
   }
 
+  //-----------------------------------------------------------------------
+  
   addTodo(input) {
     if (!input) {
       return;
     }
 
     const newTodo = new TodoItem(input);
+    
     todoState.set({
       todos: [...todoState.current.todos.reverse(), newTodo].reverse(),
       counter: {
         ...todoState.current.counter,
         active: todoState.current.counter.active + 1,
-      }
+      },
     });
   }
+  
+  //-----------------------------------------------------------------------
 
   display(state) {
-    this.elem.innerHTML = "";
-    state.todos.forEach((todo) => {
-      if (state.filter === "all" || todo.state.filter === state.filter) {
-        this.elem.appendChild(todo.elem || todo.render());
-      }
-    });
+    this.replace(
+      ...state.todos.filter((todo) => {
+        return todo.state.filter === state.filter || state.filter === "all";
+      })
+    );
   }
 }
 
