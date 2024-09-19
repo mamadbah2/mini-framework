@@ -1,5 +1,5 @@
 import VirtualNode from "../../core/node.js";
-import todoState from "../../app.js";
+import todoState from "../../core/state.js";
 import Link from "../atoms/link.js";
 import clearCompleted from '../atoms/clear-completed.js';
 import todoCount from '../atoms/todo-count.js';

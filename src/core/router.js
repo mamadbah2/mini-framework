@@ -1,5 +1,4 @@
 import ErrorPage from '../components/pages/error.js'
-
 class Router {
   constructor() {
     this.routes = {};

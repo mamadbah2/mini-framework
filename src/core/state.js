@@ -1,11 +1,11 @@
-export default class State {
-    constructor(initial) {
-      this.current = initial || {};
+class State {
+    constructor() {
+      this.current = {};
       this.subscribers = [];
     }
   
-    get() {
-      return this.current;
+    get(state) {
+      return this.current[state];
     }
   
     set(newState, callback = () => {}) {
@@ -26,3 +26,5 @@ export default class State {
       this.subscribers.forEach(callback => callback(this.current));
     }
   }
+
+  export default new State();

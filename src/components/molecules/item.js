@@ -1,6 +1,6 @@
 import VirtualNode from "../../core/node.js";
 import todoList from "./todo-list.js";
-import todoState from "../../app.js";
+import todoState from "../../core/state.js";
 
 export default class TodoItem extends VirtualNode {
   constructor(input) {

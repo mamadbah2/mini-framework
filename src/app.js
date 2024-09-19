@@ -1,6 +1,5 @@
 import router from "./core/router.js";
-import State from "./core/state.js";
-import ErrorPage from './components/pages/error.js';
+import todoState from "./core/state.js";
 import TodoApp from "./components/templates/app-todo.js";
 import Footer from "./components/templates/footer.js";
 import todoMain from "./components/organisms/todo-main.js";
@@ -12,7 +11,7 @@ import todoCount from "./components/atoms/todo-count.js";
 //----------------------------------------------------------------
 
 // Set the state management of the application
-const todoState = new State({
+todoState.set({
   todos: [],
   filter: "all",
   counter: {

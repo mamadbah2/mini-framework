@@ -1,5 +1,5 @@
 import VirtualNode from "../../core/node.js";
-import todoState from "../../app.js";
+import todoState from "../../core/state.js";
 import todoList from "../molecules/todo-list.js";
 
 class TodoMain extends VirtualNode {
