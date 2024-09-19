@@ -2,7 +2,7 @@
 
 # Table of Contents
 
-- [**Description**](#description)
+- [**Overview**](#overview)
 - [**Tech Stack**](#tech-stack)
   - [Languages](#languages)
   - [Development](#development)
@@ -20,7 +20,7 @@
 - [**Sources**](#sources)
 - [**License**](#license)
 
-## Description
+## Overview
 
 _GEDOM_ is a framework-like tool that is meant to be used in any web application to simplify **DOM Manipulation**. It uses the concept of **DOM Abstraction** to create web components without having to use all those DOM methods.  
 It also uses a global **State Management** to have a control over every changes in the application.  
@@ -65,56 +65,60 @@ $ node src/server.js
 
 ### File System
 
+    .
+    ├── src
+    │   ├── components
+    │   │   ├── atoms
+    │   │   │   ├── atoms.md
+    │   │   │   ├── button.js
+    │   │   │   ├── clear-completed.js
+    │   │   │   ├── input.js
+    │   │   │   ├── label.js
+    │   │   │   ├── link.js
+    │   │   │   ├── text.js
+    │   │   │   └── todo-count.js
+    |   |   |
+    │   │   ├── molecules
+    │   │   │   ├── item.js
+    │   │   │   ├── molecules.md
+    │   │   │   └── todo-list.js
+    |   |   |
+    │   │   ├── organisms
+    │   │   │   ├── organisms.md
+    │   │   │   ├── todo-footer.js
+    │   │   │   ├── todo-header.js
+    │   │   │   └── todo-main.js
+    |   |   |
+    │   │   ├── pages
+    │   │   │   ├── error.js
+    │   │   │   └── pages.md
+    |   |   |
+    │   │   └── templates
+    │   │       ├── app-todo.js
+    │   │       ├── footer.js
+    │   │       └── templates.md
+    |   |
+    │   ├── core
+    │   │   ├── node.js
+    │   │   ├── router.js
+    │   │   └── state.js
+    |   |
+    │   ├── styles
+    │   │   ├── error.css
+    │   │   └── index.css
+    |   |
+    │   ├── app.js
+    │   ├── index.html
+    │   └── server.js
     |
-    +--- src/
-    |     |
-    |     +-- components/
-    |     |     |
-    |     |     +-- atoms/
-    |     |     |     + atoms.md
-    |     |     |     + clear-completed.js
-    |     |     |     + link.js
-    |     |     |     + text.js
-    |     |     |     + todo-count.js
-    |     |     |
-    |     |     +-- molecules/
-    |     |     |     + items.js
-    |     |     |     + molecules.md
-    |     |     |     + todo-list.js
-    |     |     |
-    |     |     +-- organisms/
-    |     |     |     + organisms.md
-    |     |     |     + todo-footer.js
-    |     |     |     + todo-header.js
-    |     |     |     + todo-main.js
-    |     |     |
-    |     |     +-- pages/
-    |     |     |     + error.js
-    |     |     |     + pages.md
-    |     |     |
-    |     |     +-- templates/
-    |     |           + app-todo.js
-    |     |           + footer.js
-    |     |           + templates.md
-    |     |
-    |     +-- core/
-    |     |     + node.js
-    |     |     + router.js
-    |     |     + state.js
-    |     |
-    |     +-- styles/
-    |     |     + error.js
-    |     |     + index.js
-    |     |
-    |     + app.js
-    |     + index.html
-    |     + server.js
-    |
-    + .gitignore
-    + audit.todo
-    + gitify.sh
-    + LICENSE
-    + README.md
+    ├── .gitignore
+    ├── audit.todo
+    ├── gitify.sh
+    ├── LICENSE
+    └── README.md
+
+    9 directories, 32 files
+
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
@@ -143,7 +147,7 @@ Basically, the properties object would be in this configuration:
   }
 ```
 
-Calling the **render()** method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes and listeners**, then **add all given children** of one of these types:
+Calling the `render()` method on an instance of a Virtual Node will **create the element** through the tag field value, then **set attributes and listeners**, then **add all given children** of one of these types:
 
 **virtual node**
 ```js
@@ -231,14 +235,54 @@ Calling the **render()** method on an instance of a Virtual Node will **create t
 
 Finally, the VirtualNode class will **returns** the created element that can now be append to any element of the **DOM**.
 
+Additionally, the VirtualNode class has some interesting methods to:
+
+**Add** an element or virtual node to the children.
+
+```js
+  add(child) {
+    if (!this.elem) {
+      this.children.push(child);
+      return
+    }
+    
+    if (typeof child === 'string') {
+      this.elem.textContent += child;
+      return
+    }
+    
+    if (!(child instanceof VirtualNode)) {
+      child = new VirtualNode(child)
+    }
+            
+    this.elem.appendChild(child.elem || child.render())
+  }
+
+```
+
+**Replace** the entire content of an element.
+
+```js
+  replace(...children) {
+    if (this.elem) {
+      this.elem.innerHTML = '';
+      children.forEach(child => this.add(child));
+      return
+    }
+    
+    this.children = [...newChild];
+  }
+
+```
+
 
 ### [State](./src/core/state.js)
 
 The State of the application is set using an object that can contain any sort of data. The power of the state manager resides in the facts that it is the **ONE** source of truth for the entire application.  
-First, an instance of the **State** class is initialized with all data of the application that can be changed by the components logic.  
+First, after being importing, the **State** class is initially set with all data of the application that can be changed by the components logic using the `set()` method.  
 
 ```js
-  const todoState = new State({
+  todoState.set({
     todos: [],
     filter: "all",
     counter: {
@@ -248,7 +292,7 @@ First, an instance of the **State** class is initialized with all data of the ap
   });
 ```
 
-The **subscribe()** method will basically add any **funtion**, **method** or **callback** that needs to update one or more elements of the application.
+The `subscribe()` method will basically add any **funtion**, **method** or **callback** that needs to update one or more elements of the application.
 
 ```js
   todoState.subscribe(todoMain.toggleDisplay.bind(todoMain));
@@ -258,8 +302,8 @@ The **subscribe()** method will basically add any **funtion**, **method** or **c
   todoState.subscribe(todoCount.refresh.bind(todoCount));
 ```
 
-Instead of changing the element directly, the modifications will be done in the State using the **set()** method.  
-The method contains a private method (**#notify()**) that will call all the subscribed functions, which will update all elements without needing to refresh the entire page/template.  
+Instead of changing an element directly, the modifications will be done in the State.  
+The `set()` method contains a private method (`#notify()`) that will call all the subscribed functions, which will update all elements without needing to refresh the entire page/template.  
 
 ```js
     todoState.set({
@@ -271,12 +315,12 @@ The method contains a private method (**#notify()**) that will call all the subs
     });
 ```
 
-Optionally, the **set()** method can take a callback as an argument for more complex operations.
+Optionally, the `set()` method can take a callback as an argument for more complex operations.
 
 ### [Router](./src/core/router.js)
 
 The Router as the name implies is supposed to in conjunction with the **State** manager in order to determine which components will be rendered given the current URI of the address.  
-Once the router instance is created, the routes are registered using the **add()** method that takes the endpoint of the URL and the handler that basically apply the rendering of the allowed components.
+Once the router instance is created, the routes are registered using the `add()` method that takes the endpoint of the URL and the handler that basically apply the rendering of the allowed components.
 
 ```js
   const router = new Router()
