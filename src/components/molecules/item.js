@@ -52,7 +52,9 @@ export default class TodoItem extends VirtualNode {
       editing: false,
     };
   }
-
+  
+  //------------------------------------------------------------------------------
+  
   toggleComplete(event) {
     this.state.completed = event.target.checked;
 
@@ -76,6 +78,8 @@ export default class TodoItem extends VirtualNode {
       });
     }
   }
+  
+  //------------------------------------------------------------------------------
 
   edit() {
     this.elem.classList.add("editing");
@@ -116,6 +120,8 @@ export default class TodoItem extends VirtualNode {
     edit.elem.focus();
     edit.elem.value = label.innerHTML
   }
+
+  //------------------------------------------------------------------------------
 
   destroy() {
     this.elem.remove();
