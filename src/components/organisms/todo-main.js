@@ -44,7 +44,7 @@ class TodoMain extends VirtualNode {
     });
   }
 
-  toggleDisplay(state) {
+  display(state) {
     state.todos.length > 0
       ? (this.elem.style.display = "block")
       : (this.elem.style.display = "none");

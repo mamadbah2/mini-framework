@@ -21,10 +21,10 @@ todoState.set({
 });
 
 // Subscribe initial callbacks.
-todoState.subscribe(todoMain.toggleDisplay.bind(todoMain));
-todoState.subscribe(todoFooter.toggleDisplay.bind(todoFooter));
+todoState.subscribe(todoMain.display.bind(todoMain));
+todoState.subscribe(todoFooter.display.bind(todoFooter));
 todoState.subscribe(todoList.display.bind(todoList));
-todoState.subscribe(clearCompleted.toggleDisplay.bind(clearCompleted));
+todoState.subscribe(clearCompleted.display.bind(clearCompleted));
 todoState.subscribe(todoCount.refresh.bind(todoCount));
 
 //----------------------------------------------------------------

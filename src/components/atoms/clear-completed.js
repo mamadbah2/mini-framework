@@ -16,7 +16,7 @@ class ClearCompleted extends VirtualNode {
     });
   }
 
-  toggleDisplay(state) {
+  display(state) {
     state.counter.completed > 0
       ? (this.elem.style.display = "block")
       : (this.elem.style.display = "none");

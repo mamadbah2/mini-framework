@@ -237,7 +237,25 @@ Finally, the VirtualNode class will **returns** the created element that can now
 
 Additionally, the VirtualNode class has some interesting methods to:
 
-**Add** an element or virtual node to the children.
+**Select** an element from a virtual node's children using its index.
+
+```js
+  select(index) {
+      let child = this.children[index]
+
+      if (!child) {
+        return
+      }
+
+      if (!(child instanceof VirtualNode) && typeof child !== 'string') {
+        child = new VirtualNode(child)
+      }
+
+      return child
+  }
+```
+
+**Add** a node to the current node by appending its element to the current node's element or pushing its node to the current node's children.
 
 ```js
   add(child) {
@@ -260,7 +278,7 @@ Additionally, the VirtualNode class has some interesting methods to:
 
 ```
 
-**Replace** the entire content of an element.
+**Replace** the node content by removing the entire content and append the given element using the `add()` method or reallocating the current node's children with the new children.
 
 ```js
   replace(...children) {
@@ -295,15 +313,14 @@ First, after being importing, the **State** class is initially set with all data
 The `subscribe()` method will basically add any **funtion**, **method** or **callback** that needs to update one or more elements of the application.
 
 ```js
-  todoState.subscribe(todoMain.toggleDisplay.bind(todoMain));
-  todoState.subscribe(todoFooter.toggleDisplay.bind(todoFooter));
+  todoState.subscribe(todoMain.display.bind(todoMain));
+  todoState.subscribe(todoFooter.display.bind(todoFooter));
   todoState.subscribe(todoList.display.bind(todoList));
-  todoState.subscribe(clearCompleted.toggleDisplay.bind(clearCompleted));
+  todoState.subscribe(clearCompleted.display.bind(clearCompleted));
   todoState.subscribe(todoCount.refresh.bind(todoCount));
 ```
 
-Instead of changing an element directly, the modifications will be done in the State.  
-The `set()` method contains a private method (`#notify()`) that will call all the subscribed functions, which will update all elements without needing to refresh the entire page/template.  
+Instead of changing an element directly, the modifications will be done in the State.    
 
 ```js
     todoState.set({
@@ -313,6 +330,14 @@ The `set()` method contains a private method (`#notify()`) that will call all th
         completed: 0,
       },
     });
+```
+
+The `set()` method contains a private method (`#notify()`) that will call all the subscribed functions, which will update all elements without needing to refresh the entire page/template.
+
+```js
+  notify() {
+    this.subscribers.forEach(callback => callback(this.current));
+  }
 ```
 
 Optionally, the `set()` method can take a callback as an argument for more complex operations.
@@ -346,7 +371,7 @@ The URL is supposed to be a hash link so it won't redirect to a different page w
 
 ### Contributors
 
-[![fakeita](https://img.shields.io/badge/Zone01-fakeita-yellow)](http://learn.zone01dakar.sn/git/fakeita)
+[![fakeita](https://img.shields.io/badge/Zone01-fakeita-magenta)](http://learn.zone01dakar.sn/git/fakeita)
 [![aliouniang](https://img.shields.io/badge/Zone01-aliouniang-yellow)](http://learn.zone01dakar.sn/git/aliouniang)
 [![mamadbah](https://img.shields.io/badge/Zone01-mamadbah-yellow)](http://learn.zone01dakar.sn/git/mamadbah)
 [![jefaye](https://img.shields.io/badge/Zone01-jefaye-yellow)](http://learn.zone01dakar.sn/git/jefaye)
@@ -360,6 +385,7 @@ The URL is supposed to be a hash link so it won't redirect to a different page w
 ### Testers
 
 [![moustapndiaye](https://img.shields.io/badge/Zone01-moustapndiaye-red)](http://learn.zone01dakar.sn/git/moustapndiaye)
+[![mthiaw](https://img.shields.io/badge/Zone01-mthiaw-red)](http://learn.zone01dakar.sn/git/mthiaw)
 
 ### Auditors
 
@@ -373,8 +399,11 @@ The URL is supposed to be a hash link so it won't redirect to a different page w
 
 ## Sources
 
+[![YOUTUBE](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/)
 [![MEDIUM](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@prathiba2796/react-native-best-practices-for-organizing-code-with-atomic-folder-structure-131858653eb1)
 
 ###### [_Table of Contents ⤴️_](#table-of-contents)
 
 ## License
+
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
