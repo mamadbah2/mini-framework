@@ -1,2 +1,1 @@
-*.DS_Store*
-.vscode
+# Prevent SSH and sensitive files from being committed\n*.key\n*_key\n*.pem\nssh-keygen*\n.ssh/\n
